@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Contact Us — Academy of Vedic Vidya</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  .contact-hero { padding: 80px 0 60px; text-align: center; }
+
+  .contact-main { padding: 40px 0 80px; }
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1.2fr; gap: 60px; align-items: start;
+  }
+
+  /* Left column - info */
+  .info-block {
+    background: linear-gradient(145deg, #0f0b22, #0a0618);
+    border: 1px solid var(--border-gold);
+    padding: 40px; border-radius: 4px;
+    margin-bottom: 20px;
+  }
+  .info-block h3 {
+    font-family: var(--serif); font-size: 24px; color: #faf5ea;
+    font-weight: 500; margin-bottom: 8px; letter-spacing: -0.3px;
+  }
+  .info-block .sub { font-size: 13px; color: #a89d87; margin-bottom: 28px; letter-spacing: 0.5px; }
+
+  .channel {
+    display: flex; align-items: flex-start; gap: 18px;
+    padding: 20px 0; border-bottom: 1px solid var(--border-subtle);
+    text-decoration: none; color: inherit; transition: all 0.3s;
+  }
+  .channel:last-child { border-bottom: none; padding-bottom: 0; }
+  .channel:first-child { padding-top: 0; }
+  .channel-icon {
+    width: 42px; height: 42px; flex-shrink: 0;
+    border: 1px solid var(--gold); border-radius: 50%;
+    display: grid; place-items: center;
+    color: var(--gold-bright);
+    background: rgba(212,162,76,0.05);
+    transition: all 0.3s;
+  }
+  .channel:hover .channel-icon { background: var(--gold); color: #1a0f00; }
+  .channel-label {
+    font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 4px;
+  }
+  .channel-value {
+    font-family: var(--serif); font-size: 18px;
+    color: #faf5ea; font-weight: 500;
+  }
+  .channel-value.small { font-size: 15px; }
+  .channel-note { font-size: 12px; color: #a89d87; margin-top: 4px; }
+
+  /* Right column - form */
+  .contact-form {
+    background: rgba(5, 3, 16, 0.6);
+    border: 1px solid var(--border-gold);
+    padding: 48px; border-radius: 4px;
+  }
+  .contact-form h3 {
+    font-family: var(--serif); font-size: 28px; color: #faf5ea;
+    margin-bottom: 8px; font-weight: 500; letter-spacing: -0.3px;
+  }
+  .contact-form .sub { font-size: 14px; color: #a89d87; margin-bottom: 32px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .btn-submit { width: 100%; padding: 16px; justify-content: center; margin-top: 8px; }
+
+  /* Map section */
+  .map-section { padding: 80px 0; }
+  .map-wrap {
+    position: relative;
+    background: linear-gradient(145deg, #0f0b22, #0a0618);
+    border: 1px solid var(--border-gold);
+    border-radius: 4px;
+    overflow: hidden;
+    aspect-ratio: 16/7;
+    display: grid;
+    place-items: center;
+  }
+  /* Hand-drawn map style */
+  .map-svg { width: 100%; height: 100%; position: absolute; inset: 0; opacity: 0.5; }
+  .map-pin {
+    position: relative; z-index: 2; text-align: center;
+    background: rgba(10,6,24,0.85); padding: 32px 40px;
+    border: 1px solid var(--gold); border-radius: 4px;
+    backdrop-filter: blur(6px);
+  }
+  .map-pin .pin-icon {
+    width: 56px; height: 56px; margin: 0 auto 16px;
+    border: 1.5px solid var(--gold); border-radius: 50%;
+    display: grid; place-items: center;
+    color: var(--gold-bright);
+    background: radial-gradient(circle, rgba(212,162,76,0.2), transparent);
+    animation: pulse 3s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(212,162,76,0.4); } 50% { box-shadow: 0 0 0 20px rgba(212,162,76,0); } }
+  .map-pin h4 { font-family: var(--serif); font-size: 22px; color: #faf5ea; margin-bottom: 8px; font-weight: 500; }
+  .map-pin p { font-size: 13.5px; color: #c4bba8; line-height: 1.7; max-width: 340px; }
+
+  /* Hours section */
+  .hours-section { padding: 60px 0 100px; }
+  .hours-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  }
+  .hour-card {
+    border: 1px solid var(--border-subtle);
+    padding: 32px; border-radius: 4px;
+    transition: all 0.4s;
+  }
+  .hour-card:hover { border-color: var(--gold); }
+  .hour-icon {
+    width: 40px; height: 40px; color: var(--gold-bright); margin-bottom: 20px;
+  }
+  .hour-card h4 {
+    font-family: var(--serif); font-size: 20px; color: #faf5ea;
+    font-weight: 500; margin-bottom: 10px; letter-spacing: -0.2px;
+  }
+  .hour-card p { font-size: 14px; color: #c4bba8; line-height: 1.7; }
+  .hour-card .days { font-family: var(--serif); font-style: italic; color: var(--gold); font-size: 14px; margin-bottom: 6px; }
+
+  @media (max-width: 1024px) {
+    .contact-grid { grid-template-columns: 1fr; gap: 30px; }
+    .hours-grid { grid-template-columns: 1fr; }
+    .map-wrap { aspect-ratio: 4/3; }
+  }
+  @media (max-width: 640px) {
+    .contact-form, .info-block { padding: 28px; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body data-active="contact">
+<div class="starfield"></div>
+<header>
+    <div class="container nav">
+      <a href="index.html" class="logo">
+        <div class="logo-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--gold-bright);">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"/>
+          </svg>
+        </div>
+        <div class="logo-text">Academy of<br><span>Vedic Vidya</span></div>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="horoscope.html">Tools</a></li>
+          <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-cta">
+        <a href="tel:+917439041439" class="btn btn-ghost">Call Now</a>
+        <a href="contact.html" class="btn btn-gold">Enroll Now →</a>
+      </div>
+    </div>
+  </header>
+
+<section class="contact-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a><span>·</span>Contact</div>
+    <h1 class="page-title" style="margin: 0 auto 20px;">We'd Love to <em>Hear From You</em></h1>
+    <p class="page-intro" style="margin: 0 auto;">Questions about courses? Admissions? Scheduling? Our academic counsellors are here to help — patiently and personally.</p>
+  </div>
+</section>
+
+<section class="contact-main">
+  <div class="container">
+    <div class="contact-grid">
+
+      <!-- LEFT: INFO -->
+      <div>
+        <div class="info-block">
+          <h3>Talk to Us Directly</h3>
+          <div class="sub">◆ Quick channels, real humans ◆</div>
+
+          <a href="tel:+917439041439" class="channel">
+            <div class="channel-icon">
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M4 4h4l2 5-2 2a10 10 0 005 5l2-2 5 2v4a2 2 0 01-2 2A16 16 0 012 6a2 2 0 012-2z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="channel-label">Call Us</div>
+              <div class="channel-value">+91 74390 41439</div>
+              <div class="channel-note">Mon–Sat · 10 AM – 7 PM IST</div>
+            </div>
+          </a>
+
+          <a href="https://wa.me/918100668080" class="channel">
+            <div class="channel-icon">
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M10 2a8 8 0 00-7 12l-1 4 4-1a8 8 0 107-15z"/>
+                <path d="M7 9c1 3 3 5 6 6l1-1-2-2-1 1a6 6 0 01-2-2l1-1-2-2-1 1z" fill="currentColor" opacity="0.3"/>
+              </svg>
+            </div>
+            <div>
+              <div class="channel-label">WhatsApp</div>
+              <div class="channel-value">+91 81006 68080</div>
+              <div class="channel-note">Fastest response · 24×7</div>
+            </div>
+          </a>
+
+          <a href="mailto:admin@academyofvedicvidya.com" class="channel">
+            <div class="channel-icon">
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="2" y="4" width="16" height="12" rx="1"/>
+                <path d="M2 6l8 6 8-6"/>
+              </svg>
+            </div>
+            <div>
+              <div class="channel-label">Email</div>
+              <div class="channel-value small">admin@academyofvedicvidya.com</div>
+              <div class="channel-note">Replies within 24 hours</div>
+            </div>
+          </a>
+        </div>
+
+        <div class="info-block">
+          <h3>Visit Our Academy</h3>
+          <div class="sub">◆ Kolkata, West Bengal ◆</div>
+          <div class="channel" style="padding-top: 0; border: none; cursor: default;">
+            <div class="channel-icon">
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M10 2a6 6 0 00-6 6c0 5 6 10 6 10s6-5 6-10a6 6 0 00-6-6z"/>
+                <circle cx="10" cy="8" r="2"/>
+              </svg>
+            </div>
+            <div>
+              <div class="channel-label">Address</div>
+              <div class="channel-value" style="line-height: 1.5; font-size: 16px;">
+                21 Ballygunge Place,<br>Opposite Experimenter,<br>Ballygunge, Kolkata — 700019<br>West Bengal, India
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: FORM -->
+      <div class="contact-form">
+        <h3>Send Us a Message</h3>
+        <div class="sub">Fill the form and our team will reach out to guide you through the right course for your journey.</div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="Your first name" />
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Your last name" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="you@example.com" />
+          </div>
+          <div class="form-group">
+            <label>Phone</label>
+            <input type="tel" placeholder="+91 XXXXX XXXXX" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Course of Interest</label>
+          <select>
+            <option>Select a course...</option>
+            <option>Vedic Astrology</option>
+            <option>Vedic Numerology</option>
+            <option>Tarot Card Reading</option>
+            <option>Vastu Shastra</option>
+            <option>Reiki Healing</option>
+            <option>KP Astrology</option>
+            <option>Lal Kitab</option>
+            <option>Palmistry</option>
+            <option>Akashic Records</option>
+            <option>Chakra Healing</option>
+            <option>Not Sure — Help Me Choose</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Your Message</label>
+          <textarea placeholder="Tell us about your goals, questions, or anything you'd like us to know..."></textarea>
+        </div>
+
+        <button class="btn btn-gold btn-submit">Send Message →</button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<section class="map-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-kicker">Find Us</div>
+      <h2 class="section-title">Our Home in <em>Ballygunge</em></h2>
+    </div>
+
+    <div class="map-wrap">
+      <svg class="map-svg" viewBox="0 0 800 350" preserveAspectRatio="none">
+        <defs>
+          <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(212,162,76,0.08)" stroke-width="0.5"/>
+          </pattern>
+        </defs>
+        <rect width="800" height="350" fill="url(#grid)"/>
+        <!-- roads -->
+        <path d="M 0 175 Q 200 165 400 175 T 800 170" stroke="rgba(212,162,76,0.2)" stroke-width="2" fill="none"/>
+        <path d="M 400 0 Q 395 175 400 350" stroke="rgba(212,162,76,0.2)" stroke-width="2" fill="none"/>
+        <path d="M 100 0 Q 180 100 250 200 T 350 350" stroke="rgba(212,162,76,0.15)" stroke-width="1.5" fill="none"/>
+        <path d="M 500 0 Q 560 120 600 250 T 700 350" stroke="rgba(212,162,76,0.15)" stroke-width="1.5" fill="none"/>
+        <!-- rings around pin -->
+        <circle cx="400" cy="175" r="80" fill="none" stroke="rgba(212,162,76,0.3)" stroke-dasharray="2 4"/>
+        <circle cx="400" cy="175" r="130" fill="none" stroke="rgba(212,162,76,0.15)" stroke-dasharray="1 6"/>
+      </svg>
+
+      <div class="map-pin">
+        <div class="pin-icon">
+          <svg width="24" height="24" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M10 2a6 6 0 00-6 6c0 5 6 10 6 10s6-5 6-10a6 6 0 00-6-6z"/>
+            <circle cx="10" cy="8" r="2"/>
+          </svg>
+        </div>
+        <h4>Academy of Vedic Vidya</h4>
+        <p>21 Ballygunge Place, Opposite Experimenter, Ballygunge, Kolkata — 700019</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOURS -->
+<section class="hours-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-kicker">Visit & Support</div>
+      <h2 class="section-title">When You Can <em>Reach Us</em></h2>
+    </div>
+
+    <div class="hours-grid">
+      <div class="hour-card">
+        <svg class="hour-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2">
+          <circle cx="20" cy="20" r="16"/>
+          <path d="M20 10v10l6 4"/>
+        </svg>
+        <h4>Phone Support</h4>
+        <div class="days">Monday – Saturday</div>
+        <p>10:00 AM – 7:00 PM IST<br>Sunday closed. Leave a voicemail — we'll return it on Monday.</p>
+      </div>
+
+      <div class="hour-card">
+        <svg class="hour-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M20 4a8 8 0 00-7 12l-1 4 4-1a8 8 0 107-15z"/>
+        </svg>
+        <h4>WhatsApp Chat</h4>
+        <div class="days">Available 24 × 7</div>
+        <p>Our WhatsApp team responds around the clock — whether you're in Kolkata, California, or Copenhagen.</p>
+      </div>
+
+      <div class="hour-card">
+        <svg class="hour-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M20 4c-4 4-12 8-12 16s4 16 12 16 12-8 12-16-8-12-12-16z"/>
+          <path d="M14 22l4 4 8-10"/>
+        </svg>
+        <h4>Office Visit</h4>
+        <div class="days">By Appointment</div>
+        <p>We welcome pre-booked campus visits. Call us first to schedule, and bring a cup of chai — we'll have one ready.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+    <div class="container">
+      <div class="foot-grid">
+        <div class="foot-about">
+          <a href="index.html" class="logo">
+            <div class="logo-mark">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--gold-bright);">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"/>
+              </svg>
+            </div>
+            <div class="logo-text">Academy of<br><span>Vedic Vidya</span></div>
+          </a>
+          <p>India's leading online academy for Vedic &amp; Occult sciences. Powered by SkillEnable EduTech Pvt Ltd. Registered under Ministry of Corporate Affairs, Government of India. Recognized by DPIIT as a Startup India company.</p>
+          <div class="socials">
+            <a href="#" class="soc-btn" aria-label="Instagram">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="16" height="16" rx="4"/><circle cx="10" cy="10" r="4"/><circle cx="14.5" cy="5.5" r="0.8" fill="currentColor"/></svg>
+            </a>
+            <a href="#" class="soc-btn" aria-label="YouTube">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="4" width="18" height="12" rx="3"/><path d="M8 7l5 3-5 3z" fill="currentColor"/></svg>
+            </a>
+            <a href="#" class="soc-btn" aria-label="Facebook">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 10h3l.5-3H12V5.5c0-1 .5-1.5 1.5-1.5H16V1h-3c-2.5 0-4 1.5-4 4v2H6v3h3v8h3v-8z" fill="currentColor"/></svg>
+            </a>
+            <a href="https://wa.me/918100668080" class="soc-btn" aria-label="WhatsApp">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 2a8 8 0 00-7 12l-1 4 4-1a8 8 0 107-15z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="foot-col">
+          <h5>Popular Courses</h5>
+          <ul>
+            <li><a href="course-astrology.html">Vedic Astrology</a></li>
+            <li><a href="course-numerology.html">Vedic Numerology</a></li>
+            <li><a href="course-tarot.html">Tarot Reading</a></li>
+            <li><a href="course-vastu.html">Vastu Shastra</a></li>
+            <li><a href="course-reiki.html">Reiki Healing</a></li>
+            <li><a href="course-kp.html">KP Astrology</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="horoscope.html">Weekly Horoscope</a></li>
+            <li><a href="numerology-calculator.html">Numerology Calculator</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="#">Press Releases</a></li>
+            <li><a href="#">Become an Instructor</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h5>Contact</h5>
+          <ul>
+            <li><a href="tel:+917439041439">+91 74390 41439</a></li>
+            <li><a href="mailto:admin@academyofvedicvidya.com">admin@academyofvedicvidya.com</a></li>
+            <li style="color: #a89d87; font-size: 13.5px; line-height: 1.6;">21 Ballygunge Place,<br>Opposite Experimenter,<br>Ballygunge, Kolkata — 700019<br>West Bengal, India</li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <div>© 2026 Academy of Vedic Vidya · All Rights Reserved</div>
+        <div>Privacy Policy · Terms of Use · Powered by SkillEnable EduTech Pvt Ltd</div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

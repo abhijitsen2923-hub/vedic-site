@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>What the Saturn Return Really Means — Academy of Vedic Vidya</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  /* Article hero */
+  .article-hero {
+    padding: 60px 0 40px;
+  }
+  .article-category-tag {
+    display: inline-block;
+    padding: 6px 14px;
+    background: rgba(212,162,76,0.1);
+    border: 1px solid var(--gold);
+    color: var(--gold-bright);
+    font-size: 11px; letter-spacing: 2.5px;
+    text-transform: uppercase; border-radius: 2px;
+    margin-bottom: 20px;
+  }
+  .article-title {
+    font-family: var(--serif);
+    font-size: clamp(36px, 5vw, 60px);
+    line-height: 1.08; font-weight: 400;
+    color: #faf5ea; letter-spacing: -1px;
+    margin-bottom: 24px; max-width: 920px;
+  }
+  .article-title em { font-style: italic; color: var(--gold-bright); font-weight: 300; }
+  .article-deck {
+    font-family: var(--serif-display);
+    font-style: italic; font-size: 22px;
+    color: #c4bba8; line-height: 1.5;
+    max-width: 760px; margin-bottom: 36px;
+  }
+  .article-meta-bar {
+    display: flex; align-items: center; gap: 24px;
+    padding: 24px 0; border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+    margin-bottom: 0;
+  }
+  .author-box { display: flex; align-items: center; gap: 14px; }
+  .author-avatar {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--accent-rose));
+    display: grid; place-items: center;
+    font-family: var(--serif); font-size: 18px;
+    color: #1a0f00; font-weight: 500;
+  }
+  .author-info .name { font-weight: 500; color: #faf5ea; font-size: 14px; margin-bottom: 2px; }
+  .author-info .role { font-size: 11px; color: var(--gold); letter-spacing: 1.5px; text-transform: uppercase; }
+  .meta-sep { width: 1px; height: 32px; background: var(--border-subtle); }
+  .meta-item { font-size: 12px; color: #a89d87; letter-spacing: 1.5px; text-transform: uppercase; }
+  .meta-item strong { color: #e8e0d0; font-weight: 500; margin-right: 6px; }
+
+  /* Featured image */
+  .article-feature-img {
+    padding: 50px 0;
+  }
+  .feature-img-wrap {
+    aspect-ratio: 2.4 / 1;
+    background: radial-gradient(circle at center, rgba(212,162,76,0.2), rgba(10,6,24,0.9));
+    border: 1px solid var(--border-gold); border-radius: 4px;
+    display: grid; place-items: center;
+    position: relative; overflow: hidden;
+  }
+  .feature-img-wrap::before {
+    content: ''; position: absolute; inset: 0;
+    background:
+      radial-gradient(2px 2px at 20% 30%, rgba(255,255,255,0.7), transparent),
+      radial-gradient(2px 2px at 80% 20%, rgba(240,200,120,0.6), transparent),
+      radial-gradient(1px 1px at 50% 60%, rgba(255,255,255,0.5), transparent),
+      radial-gradient(1px 1px at 15% 70%, rgba(240,200,120,0.4), transparent),
+      radial-gradient(2px 2px at 75% 70%, rgba(255,255,255,0.5), transparent);
+  }
+  .feature-ring {
+    position: absolute; width: 60%; aspect-ratio: 1;
+    border: 1px dashed var(--gold); border-radius: 50%;
+    animation: rotate 60s linear infinite;
+  }
+  @keyframes rotate { to { transform: rotate(360deg); } }
+  .feature-ring::before {
+    content: ''; position: absolute; inset: 15%;
+    border: 1px solid var(--border-gold); border-radius: 50%;
+  }
+  .feature-center {
+    width: 24%; aspect-ratio: 1; border-radius: 50%; z-index: 2;
+    background: radial-gradient(circle, #f0c878, #d4a24c 50%, transparent 75%);
+    display: grid; place-items: center;
+    font-family: var(--serif); font-size: 48px; color: #2a1500;
+    box-shadow: 0 0 60px rgba(240,200,120,0.5);
+  }
+
+  /* Article body */
+  .article-body {
+    padding: 20px 0 80px;
+  }
+  .article-body-wrap {
+    max-width: 740px; margin: 0 auto;
+    font-size: 18px; line-height: 1.75; color: #d8cfbd;
+  }
+  .article-body-wrap p {
+    margin-bottom: 24px;
+    font-family: var(--serif-display);
+    font-weight: 400; font-size: 19px;
+    color: #d8cfbd; line-height: 1.75;
+  }
+  .article-body-wrap p.lead {
+    font-size: 24px; color: #faf5ea;
+    line-height: 1.55; margin-bottom: 36px;
+    font-weight: 500;
+  }
+  .article-body-wrap h2 {
+    font-family: var(--serif); font-size: clamp(26px, 3vw, 34px);
+    color: #faf5ea; font-weight: 500;
+    margin: 56px 0 20px; letter-spacing: -0.3px;
+    line-height: 1.2;
+  }
+  .article-body-wrap h2 em { font-style: italic; color: var(--gold-bright); }
+  .article-body-wrap h3 {
+    font-family: var(--serif); font-size: 22px;
+    color: #faf5ea; font-weight: 500;
+    margin: 40px 0 16px; letter-spacing: -0.2px;
+  }
+  .article-body-wrap blockquote {
+    border-left: 3px solid var(--gold);
+    padding: 8px 0 8px 32px;
+    margin: 36px 0;
+    font-family: var(--serif);
+    font-style: italic; font-size: 22px;
+    color: var(--gold-bright);
+    line-height: 1.5;
+  }
+  .article-body-wrap blockquote footer {
+    font-size: 12px; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--gold);
+    font-style: normal; margin-top: 14px;
+    background: transparent; border-top: none; padding: 0;
+  }
+  .article-body-wrap ul, .article-body-wrap ol {
+    margin: 0 0 24px 24px;
+  }
+  .article-body-wrap li {
+    margin-bottom: 12px; line-height: 1.7;
+    font-family: var(--serif-display); font-size: 18px;
+  }
+  .article-body-wrap a {
+    color: var(--gold-bright);
+    text-decoration: underline;
+    text-decoration-color: rgba(240,200,120,0.4);
+    text-underline-offset: 3px;
+  }
+  .article-body-wrap a:hover { text-decoration-color: var(--gold-bright); }
+  .drop-cap::first-letter {
+    font-family: var(--serif); font-size: 86px;
+    float: left; line-height: 0.9;
+    color: var(--gold-bright);
+    padding: 6px 14px 0 0;
+    font-weight: 500;
+  }
+
+  /* Tags & share */
+  .article-footer {
+    max-width: 740px; margin: 60px auto 0;
+    padding: 40px 0 0;
+    border-top: 1px solid var(--border-subtle);
+  }
+  .tags-row {
+    display: flex; gap: 8px; flex-wrap: wrap;
+    margin-bottom: 32px;
+  }
+  .tag-pill {
+    padding: 6px 14px;
+    border: 1px solid var(--border-subtle);
+    color: #c4bba8; font-size: 12px;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    border-radius: 2px; text-decoration: none;
+    transition: all 0.3s;
+  }
+  .tag-pill:hover { border-color: var(--gold); color: var(--gold-bright); }
+
+  .share-row {
+    display: flex; align-items: center; gap: 14px;
+    padding-top: 24px; border-top: 1px solid var(--border-subtle);
+  }
+  .share-label {
+    font-size: 11px; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--gold);
+  }
+  .share-btns { display: flex; gap: 8px; }
+  .share-btn {
+    width: 34px; height: 34px;
+    border: 1px solid var(--border-gold); border-radius: 50%;
+    display: grid; place-items: center;
+    color: var(--gold); text-decoration: none;
+    transition: all 0.3s;
+  }
+  .share-btn:hover { background: var(--gold); color: #1a0f00; }
+
+  /* Author bio */
+  .author-bio-section { padding: 80px 0; }
+  .author-bio {
+    max-width: 740px; margin: 0 auto;
+    background: linear-gradient(145deg, #0f0b22, #0a0618);
+    border: 1px solid var(--border-gold);
+    padding: 48px; border-radius: 4px;
+    display: grid; grid-template-columns: auto 1fr; gap: 32px; align-items: start;
+  }
+  .bio-avatar {
+    width: 88px; height: 88px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--accent-rose));
+    display: grid; place-items: center;
+    font-family: var(--serif); font-size: 32px;
+    color: #1a0f00; font-weight: 500;
+    flex-shrink: 0;
+  }
+  .bio-content .credentials {
+    font-size: 11px; letter-spacing: 2.5px;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .bio-content h3 {
+    font-family: var(--serif); font-size: 26px;
+    color: #faf5ea; font-weight: 500;
+    margin-bottom: 14px; letter-spacing: -0.3px;
+  }
+  .bio-content p {
+    font-size: 14.5px; color: #c4bba8;
+    line-height: 1.7; margin-bottom: 18px;
+  }
+  .bio-socials { display: flex; gap: 8px; margin-top: 8px; }
+
+  /* Related posts */
+  .related-section { padding: 60px 0 100px; }
+  .related-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  }
+  .related-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 4px; overflow: hidden;
+    text-decoration: none; color: inherit;
+    transition: all 0.3s;
+  }
+  .related-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+  .related-img {
+    aspect-ratio: 16/10;
+    background: radial-gradient(circle, rgba(212,162,76,0.15), rgba(10,6,24,0.9));
+    display: grid; place-items: center;
+    position: relative;
+  }
+  .related-img svg { width: 50px; height: 50px; color: var(--gold-bright); }
+  .related-body { padding: 24px; }
+  .related-date {
+    font-size: 10px; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 10px;
+  }
+  .related-card h4 {
+    font-family: var(--serif); font-size: 17px;
+    color: #faf5ea; font-weight: 500;
+    line-height: 1.3; letter-spacing: -0.2px;
+  }
+
+  @media (max-width: 1024px) {
+    .author-bio { grid-template-columns: 1fr; text-align: center; padding: 36px 28px; }
+    .bio-avatar { margin: 0 auto; }
+    .related-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .article-meta-bar { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .meta-sep { display: none; }
+    .article-body-wrap { font-size: 17px; }
+    .article-body-wrap p { font-size: 17px; }
+    .article-body-wrap blockquote { padding-left: 20px; font-size: 19px; }
+    .drop-cap::first-letter { font-size: 68px; padding: 4px 10px 0 0; }
+  }
+</style>
+</head>
+<body data-active="blog">
+<div class="starfield"></div>
+<header>
+    <div class="container nav">
+      <a href="index.html" class="logo">
+        <div class="logo-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--gold-bright);">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"/>
+          </svg>
+        </div>
+        <div class="logo-text">Academy of<br><span>Vedic Vidya</span></div>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="blog.html" class="active">Blog</a></li>
+          <li><a href="horoscope.html">Tools</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-cta">
+        <a href="tel:+917439041439" class="btn btn-ghost">Call Now</a>
+        <a href="contact.html" class="btn btn-gold">Enroll Now →</a>
+      </div>
+    </div>
+  </header>
+
+<!-- ARTICLE HERO -->
+<section class="article-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a><span>·</span><a href="blog.html">Blog</a><span>·</span>Astrology</div>
+    <div class="article-category-tag">◆ Astrology · Feature Essay</div>
+    <h1 class="article-title">What the <em>Saturn Return</em> Really Means — And Why Your Late Twenties Feel Like An Earthquake</h1>
+    <p class="article-deck">Every 29 years, Saturn completes its orbit and returns to the exact position it held at your birth. Ancient Jyotish saw this as the great threshold — the moment the universe separates who you were from who you must become.</p>
+
+    <div class="article-meta-bar">
+      <div class="author-box">
+        <div class="author-avatar">AV</div>
+        <div class="author-info">
+          <div class="name">Acharya Vishwanath</div>
+          <div class="role">Senior Jyotish Instructor</div>
+        </div>
+      </div>
+      <div class="meta-sep"></div>
+      <div class="meta-item"><strong>Apr 20, 2026</strong></div>
+      <div class="meta-sep"></div>
+      <div class="meta-item"><strong>12 Min</strong> Read</div>
+      <div class="meta-sep"></div>
+      <div class="meta-item"><strong>4,217</strong> Views</div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED IMAGE -->
+<section class="article-feature-img">
+  <div class="container">
+    <div class="feature-img-wrap">
+      <div class="feature-ring"></div>
+      <div class="feature-center">♄</div>
+    </div>
+  </div>
+</section>
+
+<!-- ARTICLE BODY -->
+<section class="article-body">
+  <div class="container">
+    <div class="article-body-wrap">
+      <p class="lead">In classical Vedic astrology, Saturn — Shani — is called the great teacher. Not the gentle, encouraging sort. The kind of teacher who removes every illusion you've leaned on, one by one, until the only thing left standing is what is real.</p>
+
+      <p class="drop-cap">Somewhere between the ages of 27 and 30, most people enter a period of strange, sudden clarity. Relationships that seemed permanent begin to crack. Career paths that felt certain start to feel suffocating. Friendships fade without any particular reason. Decisions made in your early twenties suddenly look like choices made by a stranger wearing your face.</p>
+
+      <p>In Jyotish, this isn't a phase, a crisis, or a coincidence. It is, quite precisely, the moment Saturn returns to the exact degree of the zodiac it occupied the day you were born. Saturn's orbital period is 29.46 Earth years. Which is why, once you understand the astronomy, the predictability of the chaos stops feeling uncanny.</p>
+
+      <h2>The <em>Astronomy</em> Behind The Myth</h2>
+
+      <p>Saturn takes approximately 29.5 years to travel through all twelve signs of the zodiac. The moment you are born, Saturn occupies a specific degree — let's say 14° of Capricorn. Three decades later, Saturn returns to that exact degree. This is called, simply, the Saturn Return.</p>
+
+      <p>During this transit, which unfolds over roughly 2.5 to 3 years, Saturn activates the karmic material associated with whichever house and sign it occupies in your natal chart. The effects begin to build about a year before exact conjunction, peak at conjunction, and release over the following year.</p>
+
+      <blockquote>
+        "Shani removes what no longer serves the soul. What remains after his visit is always, eventually, what was true."
+        <footer>— Brihat Parashara Hora Shastra, paraphrased</footer>
+      </blockquote>
+
+      <h2>What Actually <em>Gets Tested</em></h2>
+
+      <p>What Saturn tests depends on the house it occupies in your birth chart. Here is a simplified map:</p>
+
+      <ul>
+        <li><strong>Saturn in the 1st house:</strong> Your sense of self, your body, your public identity. A physical transformation often accompanies an identity shift.</li>
+        <li><strong>Saturn in the 7th house:</strong> Relationships and partnerships. Marriages either deepen or dissolve. No middle ground survives.</li>
+        <li><strong>Saturn in the 10th house:</strong> Career and calling. Many people change professions entirely during this transit — or deepen into the one they were always meant for.</li>
+        <li><strong>Saturn in the 4th house:</strong> Home, family, and emotional foundations. Often involves moving house, parent dynamics, or facing unprocessed childhood material.</li>
+      </ul>
+
+      <h2>Why The <em>Shastras</em> Call It A Blessing</h2>
+
+      <p>Here is where Vedic astrology diverges most sharply from pop-culture horoscopes. In the modern West, Saturn has a reputation for dread. In Jyotish, Saturn is respected — even loved — because of what he gives, which is the thing modernity is most starved of: reality.</p>
+
+      <p>Saturn does not punish. Saturn reveals. What your Saturn Return dismantles was always going to fall eventually. The question is whether you build the next chapter on a foundation Saturn has tested, or on the same unstable ground you've been standing on since college.</p>
+
+      <h2>How To <em>Work With It</em></h2>
+
+      <p>The classical Vedic counsel during Shani's transit is remarkably practical:</p>
+
+      <ol>
+        <li><strong>Accept what is ending.</strong> Grieve it. Don't cling.</li>
+        <li><strong>Simplify.</strong> Saturn rewards honesty with structure. Strip away what is performative.</li>
+        <li><strong>Commit to a discipline.</strong> A daily practice — any daily practice — gives Saturn what he most respects: consistency.</li>
+        <li><strong>Serve.</strong> Saturn rules karma yoga. Small acts of service in this period pay disproportionate returns.</li>
+        <li><strong>Wait.</strong> Do not make dramatic, impulsive decisions in the middle of the transit. Let it complete.</li>
+      </ol>
+
+      <p>Those who survive their Saturn Return consciously — who neither resist it nor collapse under it — arrive on the other side as adults in the fullest Vedic sense of the word. Not merely chronologically grown, but structurally true. That is the gift Shani hides inside the earthquake.</p>
+
+      <h2>A <em>Personal Note</em></h2>
+
+      <p>When my own Saturn Return began, I lost the job I had been preparing for since I was nineteen. Within the same year, I left the city I had built my life in, ended a six-year relationship, and watched my closest mentor die unexpectedly. I was twenty-nine, and by any measure, nothing I had built seemed to have survived.</p>
+
+      <p>Fifteen years later, I can tell you with absolute certainty that every single thing Saturn took from me needed to go. And every single thing that replaced it is truer. That is always, in the end, what the great teacher does.</p>
+    </div>
+
+    <div class="article-footer">
+      <div class="tags-row">
+        <a href="#" class="tag-pill">#Jyotish</a>
+        <a href="#" class="tag-pill">#Saturn</a>
+        <a href="#" class="tag-pill">#Karma</a>
+        <a href="#" class="tag-pill">#Life Cycles</a>
+        <a href="#" class="tag-pill">#Philosophy</a>
+      </div>
+
+      <div class="share-row">
+        <div class="share-label">Share This Article</div>
+        <div class="share-btns">
+          <a href="#" class="share-btn" aria-label="Twitter">
+            <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 3l-7 10 7 4h-5l-6-4-3 4H2l6-8-6-6h5l5 5 4-5z"/></svg>
+          </a>
+          <a href="#" class="share-btn" aria-label="Facebook">
+            <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 10h3l.5-3H12V5.5c0-1 .5-1.5 1.5-1.5H16V1h-3c-2.5 0-4 1.5-4 4v2H6v3h3v8h3v-8z" fill="currentColor"/></svg>
+          </a>
+          <a href="#" class="share-btn" aria-label="LinkedIn">
+            <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="7" width="4" height="12"/><circle cx="4" cy="4" r="2"/><path d="M10 19v-8a3 3 0 016 0v8M10 12v7"/></svg>
+          </a>
+          <a href="https://wa.me/?text=" class="share-btn" aria-label="WhatsApp">
+            <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 2a8 8 0 00-7 12l-1 4 4-1a8 8 0 107-15z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AUTHOR BIO -->
+<section class="author-bio-section">
+  <div class="container">
+    <div class="author-bio">
+      <div class="bio-avatar">AV</div>
+      <div class="bio-content">
+        <div class="credentials">◆ About The Author ◆</div>
+        <h3>Acharya Vishwanath</h3>
+        <p>Acharya Vishwanath has been a practicing Vedic astrologer for over two decades. A senior instructor at Academy of Vedic Vidya, he has guided more than five thousand students through the foundations and advanced practice of Jyotish.</p>
+        <p>His work bridges classical Parashari tradition with modern psychological understanding, and his essays have appeared in India Today, TV9, and several leading Vedic journals. He lives in Kolkata with his family and a considerable collection of ephemerides.</p>
+        <div class="bio-socials">
+          <a href="#" class="share-btn" aria-label="Instagram">
+            <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="16" height="16" rx="4"/><circle cx="10" cy="10" r="4"/><circle cx="14.5" cy="5.5" r="0.8" fill="currentColor"/></svg>
+          </a>
+          <a href="#" class="share-btn" aria-label="Twitter">
+            <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 3l-7 10 7 4h-5l-6-4-3 4H2l6-8-6-6h5l5 5 4-5z"/></svg>
+          </a>
+          <a href="#" class="share-btn" aria-label="YouTube">
+            <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="4" width="18" height="12" rx="3"/><path d="M8 7l5 3-5 3z" fill="currentColor"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RELATED POSTS -->
+<section class="related-section">
+  <div class="container">
+    <div class="section-header" style="margin-bottom: 40px;">
+      <div class="section-kicker">Keep Reading</div>
+      <h2 class="section-title">More On <em>This Theme</em></h2>
+    </div>
+
+    <div class="related-grid">
+      <a href="blog-post.html" class="related-card">
+        <div class="related-img">
+          <svg viewBox="0 0 50 50" fill="none" stroke="currentColor" stroke-width="1.2">
+            <circle cx="25" cy="25" r="20"/>
+            <g fill="currentColor">
+              <circle cx="25" cy="7" r="1"/><circle cx="43" cy="25" r="1"/>
+              <circle cx="25" cy="43" r="1"/><circle cx="7" cy="25" r="1"/>
+            </g>
+          </svg>
+        </div>
+        <div class="related-body">
+          <div class="related-date">Apr 4, 2026 · 11 Min</div>
+          <h4>The 27 Nakshatras: The Deepest Layer Of Vedic Astrology</h4>
+        </div>
+      </a>
+
+      <a href="blog-post.html" class="related-card">
+        <div class="related-img">
+          <svg viewBox="0 0 50 50" fill="none" stroke="currentColor" stroke-width="1.2">
+            <circle cx="25" cy="25" r="20"/>
+            <circle cx="25" cy="25" r="14"/>
+            <path d="M25 5v6M25 39v6M5 25h6M39 25h6"/>
+          </svg>
+        </div>
+        <div class="related-body">
+          <div class="related-date">Apr 18, 2026 · 8 Min</div>
+          <h4>Understanding the Nine Planets: A Beginner's Guide to Grahas</h4>
+        </div>
+      </a>
+
+      <a href="blog-post.html" class="related-card">
+        <div class="related-img">
+          <svg viewBox="0 0 50 50" fill="none" stroke="currentColor" stroke-width="1.2">
+            <circle cx="25" cy="25" r="20"/>
+            <path d="M25 5a20 20 0 000 40" fill="currentColor" opacity="0.2"/>
+            <circle cx="25" cy="15" r="2" fill="currentColor"/>
+            <circle cx="25" cy="35" r="2"/>
+          </svg>
+        </div>
+        <div class="related-body">
+          <div class="related-date">Apr 1, 2026 · 8 Min</div>
+          <h4>Karma Is Not What You Think: A Vedic Scholar's Explanation</h4>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+    <div class="container">
+      <div class="foot-grid">
+        <div class="foot-about">
+          <a href="index.html" class="logo">
+            <div class="logo-mark">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--gold-bright);">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"/>
+              </svg>
+            </div>
+            <div class="logo-text">Academy of<br><span>Vedic Vidya</span></div>
+          </a>
+          <p>India's leading online academy for Vedic &amp; Occult sciences. Powered by SkillEnable EduTech Pvt Ltd. Registered under Ministry of Corporate Affairs, Government of India. Recognized by DPIIT as a Startup India company.</p>
+          <div class="socials">
+            <a href="#" class="soc-btn" aria-label="Instagram">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="16" height="16" rx="4"/><circle cx="10" cy="10" r="4"/><circle cx="14.5" cy="5.5" r="0.8" fill="currentColor"/></svg>
+            </a>
+            <a href="#" class="soc-btn" aria-label="YouTube">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="4" width="18" height="12" rx="3"/><path d="M8 7l5 3-5 3z" fill="currentColor"/></svg>
+            </a>
+            <a href="#" class="soc-btn" aria-label="Facebook">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 10h3l.5-3H12V5.5c0-1 .5-1.5 1.5-1.5H16V1h-3c-2.5 0-4 1.5-4 4v2H6v3h3v8h3v-8z" fill="currentColor"/></svg>
+            </a>
+            <a href="https://wa.me/918100668080" class="soc-btn" aria-label="WhatsApp">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 2a8 8 0 00-7 12l-1 4 4-1a8 8 0 107-15z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="foot-col">
+          <h5>Popular Courses</h5>
+          <ul>
+            <li><a href="course-astrology.html">Vedic Astrology</a></li>
+            <li><a href="course-numerology.html">Vedic Numerology</a></li>
+            <li><a href="course-tarot.html">Tarot Reading</a></li>
+            <li><a href="course-vastu.html">Vastu Shastra</a></li>
+            <li><a href="course-reiki.html">Reiki Healing</a></li>
+            <li><a href="course-kp.html">KP Astrology</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="horoscope.html">Weekly Horoscope</a></li>
+            <li><a href="numerology-calculator.html">Numerology Calculator</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="#">Press Releases</a></li>
+            <li><a href="#">Become an Instructor</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h5>Contact</h5>
+          <ul>
+            <li><a href="tel:+917439041439">+91 74390 41439</a></li>
+            <li><a href="mailto:admin@academyofvedicvidya.com">admin@academyofvedicvidya.com</a></li>
+            <li style="color: #a89d87; font-size: 13.5px; line-height: 1.6;">21 Ballygunge Place,<br>Opposite Experimenter,<br>Ballygunge, Kolkata — 700019<br>West Bengal, India</li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <div>© 2026 Academy of Vedic Vidya · All Rights Reserved</div>
+        <div>Privacy Policy · Terms of Use · Powered by SkillEnable EduTech Pvt Ltd</div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

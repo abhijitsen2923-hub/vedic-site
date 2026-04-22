@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Numerology Calculator — Academy of Vedic Vidya</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  .calc-hero { padding: 60px 0 30px; }
+
+  /* Calculator section */
+  .calculator-section { padding: 20px 0 60px; }
+  .calc-grid {
+    display: grid; grid-template-columns: 1fr 1.2fr;
+    gap: 40px; align-items: start;
+  }
+
+  .calc-form {
+    background: linear-gradient(145deg, #14102a, #0a0618);
+    border: 1px solid var(--border-gold);
+    padding: 48px; border-radius: 4px;
+    position: relative; overflow: hidden;
+  }
+  .calc-form::before {
+    content: ''; position: absolute; top: -100px; right: -100px;
+    width: 280px; height: 280px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(212,162,76,0.1), transparent 70%);
+  }
+  .calc-form h3 {
+    font-family: var(--serif); font-size: 26px;
+    color: #faf5ea; font-weight: 500;
+    margin-bottom: 8px; letter-spacing: -0.3px;
+    position: relative;
+  }
+  .calc-form .sub {
+    font-size: 13px; color: #a89d87;
+    margin-bottom: 28px; position: relative;
+  }
+  .date-inputs {
+    display: grid; grid-template-columns: 1fr 1.5fr 1fr;
+    gap: 12px; position: relative;
+  }
+  .form-group .helper {
+    font-size: 11px; color: #7a7060;
+    margin-top: 4px; letter-spacing: 0.5px;
+  }
+  .btn-calc {
+    width: 100%; padding: 18px; justify-content: center;
+    margin-top: 8px; position: relative; font-size: 14px;
+  }
+
+  /* Results panel */
+  .results-panel {
+    background: rgba(5, 3, 16, 0.6);
+    border: 1px solid var(--border-subtle);
+    padding: 48px; border-radius: 4px;
+    min-height: 500px;
+    position: relative;
+  }
+  .results-placeholder {
+    text-align: center; padding: 80px 20px;
+  }
+  .results-placeholder svg {
+    width: 80px; height: 80px; margin: 0 auto 24px;
+    color: var(--border-gold);
+  }
+  .results-placeholder h4 {
+    font-family: var(--serif); font-size: 22px;
+    color: #a89d87; font-weight: 400;
+    margin-bottom: 10px;
+  }
+  .results-placeholder p {
+    font-size: 14px; color: #7a7060;
+    max-width: 320px; margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  .results-content { display: none; }
+  .results-content.active { display: block; }
+  .result-header {
+    text-align: center; margin-bottom: 40px;
+    padding-bottom: 30px; border-bottom: 1px solid var(--border-subtle);
+  }
+  .result-header .eyebrow-local {
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 10px;
+  }
+  .result-header h3 {
+    font-family: var(--serif); font-size: 26px;
+    color: #faf5ea; font-weight: 500;
+    letter-spacing: -0.3px;
+  }
+
+  /* Number circles */
+  .numbers-row {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+    margin-bottom: 36px;
+  }
+  .number-card {
+    text-align: center; padding: 32px 20px;
+    background: linear-gradient(145deg, rgba(212,162,76,0.08), rgba(10,6,24,0.9));
+    border: 1px solid var(--border-gold); border-radius: 4px;
+    position: relative;
+  }
+  .number-card .label {
+    font-size: 10px; letter-spacing: 2.5px;
+    text-transform: uppercase; color: var(--gold); margin-bottom: 14px;
+  }
+  .number-circle {
+    width: 90px; height: 90px; margin: 0 auto;
+    border-radius: 50%;
+    background: radial-gradient(circle, #f0c878, #d4a24c 60%, transparent 85%);
+    display: grid; place-items: center;
+    font-family: var(--serif); font-size: 52px;
+    color: #2a1500; font-weight: 600;
+    box-shadow: 0 0 40px rgba(240,200,120,0.4);
+    margin-bottom: 16px;
+  }
+  .number-card .desc {
+    font-size: 13px; color: #a89d87;
+    line-height: 1.6; max-width: 180px; margin: 0 auto;
+  }
+  .number-card .term {
+    font-family: var(--serif); font-style: italic;
+    font-size: 14px; color: var(--gold); margin-bottom: 6px;
+  }
+
+  /* Interpretation */
+  .interpretation {
+    padding: 28px; border: 1px solid var(--border-subtle);
+    background: rgba(212,162,76,0.03); border-radius: 4px;
+    margin-bottom: 24px;
+  }
+  .interpretation h4 {
+    font-family: var(--serif); font-size: 20px;
+    color: #faf5ea; font-weight: 500;
+    margin-bottom: 14px; letter-spacing: -0.2px;
+  }
+  .interpretation h4 em { font-style: italic; color: var(--gold-bright); }
+  .interpretation p {
+    font-size: 14.5px; color: #c4bba8;
+    line-height: 1.75; margin-bottom: 12px;
+  }
+  .trait-chips {
+    display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px;
+  }
+  .trait-chip {
+    padding: 5px 12px;
+    background: rgba(212,162,76,0.1);
+    border: 1px solid var(--border-gold);
+    color: var(--gold-bright);
+    font-size: 11px; letter-spacing: 1.5px;
+    text-transform: uppercase; border-radius: 2px;
+  }
+
+  /* What the numbers mean */
+  .numbers-meaning-section { padding: 60px 0; }
+  .meaning-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+    background: var(--border-subtle);
+    border: 1px solid var(--border-subtle);
+  }
+  .mn-cell {
+    background: var(--bg-primary);
+    padding: 32px 24px;
+    position: relative;
+  }
+  .mn-cell .n {
+    font-family: var(--serif); font-size: 52px;
+    color: var(--gold-bright); font-weight: 300;
+    line-height: 1; margin-bottom: 12px;
+    display: flex; align-items: baseline; gap: 12px;
+  }
+  .mn-cell .n::after {
+    content: ''; flex: 1; height: 1px;
+    background: var(--border-gold);
+  }
+  .mn-cell h4 {
+    font-family: var(--serif); font-size: 18px;
+    color: #faf5ea; font-weight: 500;
+    margin-bottom: 8px; letter-spacing: -0.2px;
+  }
+  .mn-cell .planet {
+    font-size: 11px; color: var(--gold);
+    letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 14px;
+  }
+  .mn-cell p {
+    font-size: 13px; color: #a89d87;
+    line-height: 1.7;
+  }
+
+  /* CTA */
+  .cta-section { padding: 40px 0 100px; }
+  .cta-wrap {
+    background: radial-gradient(ellipse at top left, rgba(212,162,76,0.15), transparent 60%),
+                linear-gradient(145deg, #1a1535, #0a0618);
+    border: 1px solid var(--border-gold);
+    padding: 60px; border-radius: 4px;
+    text-align: center; position: relative; overflow: hidden;
+  }
+  .cta-wrap::before {
+    content: ''; position: absolute; bottom: -100px; right: -100px;
+    width: 340px; height: 340px; border-radius: 50%;
+    border: 1px dashed var(--border-gold);
+  }
+  .cta-wrap h2 {
+    font-family: var(--serif); font-size: clamp(28px, 3vw, 38px);
+    color: #faf5ea; font-weight: 400; line-height: 1.15;
+    margin-bottom: 16px; letter-spacing: -0.5px;
+  }
+  .cta-wrap h2 em { font-style: italic; color: var(--gold-bright); }
+  .cta-wrap p {
+    font-size: 15px; color: #c4bba8;
+    max-width: 580px; margin: 0 auto 28px;
+    line-height: 1.7;
+  }
+
+  @media (max-width: 1024px) {
+    .calc-grid { grid-template-columns: 1fr; }
+    .meaning-grid { grid-template-columns: 1fr; }
+    .calc-form, .results-panel { padding: 32px 24px; }
+    .cta-wrap { padding: 48px 24px; }
+  }
+  @media (max-width: 640px) {
+    .numbers-row { grid-template-columns: 1fr; }
+    .date-inputs { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body data-active="tools">
+<div class="starfield"></div>
+<header>
+    <div class="container nav">
+      <a href="index.html" class="logo">
+        <div class="logo-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--gold-bright);">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"/>
+          </svg>
+        </div>
+        <div class="logo-text">Academy of<br><span>Vedic Vidya</span></div>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="horoscope.html" class="active">Tools</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-cta">
+        <a href="tel:+917439041439" class="btn btn-ghost">Call Now</a>
+        <a href="contact.html" class="btn btn-gold">Enroll Now →</a>
+      </div>
+    </div>
+  </header>
+
+<section class="calc-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a><span>·</span>Tools<span>·</span>Numerology Calculator</div>
+    <h1 class="page-title">Numerology <em>Calculator</em></h1>
+    <p class="page-intro">Discover your Moolank (Life Path) and Bhagyank (Destiny) numbers — the two most fundamental numbers in Vedic numerology. Calculated instantly from your date of birth.</p>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<section class="calculator-section">
+  <div class="container">
+    <div class="calc-grid">
+
+      <!-- LEFT: FORM -->
+      <div class="calc-form">
+        <h3>Your Date of Birth</h3>
+        <div class="sub">Enter your birth date to calculate your core numbers.</div>
+
+        <div class="form-group">
+          <label>Full Name <span style="opacity: 0.5;">(Optional)</span></label>
+          <input type="text" id="nameInput" placeholder="e.g. Priya Sharma" />
+          <div class="helper">For personalized interpretation</div>
+        </div>
+
+        <div class="form-group">
+          <label>Date of Birth</label>
+          <div class="date-inputs">
+            <select id="dayInput">
+              <option value="">DD</option>
+            </select>
+            <select id="monthInput">
+              <option value="">Month</option>
+              <option value="1">January</option><option value="2">February</option>
+              <option value="3">March</option><option value="4">April</option>
+              <option value="5">May</option><option value="6">June</option>
+              <option value="7">July</option><option value="8">August</option>
+              <option value="9">September</option><option value="10">October</option>
+              <option value="11">November</option><option value="12">December</option>
+            </select>
+            <select id="yearInput">
+              <option value="">YYYY</option>
+            </select>
+          </div>
+          <div class="helper">◆ Your Moolank is derived from the day, your Bhagyank from the full date ◆</div>
+        </div>
+
+        <button class="btn btn-gold btn-calc" id="calcBtn">Calculate My Numbers →</button>
+      </div>
+
+      <!-- RIGHT: RESULTS -->
+      <div class="results-panel">
+        <div class="results-placeholder" id="placeholder">
+          <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1">
+            <circle cx="40" cy="40" r="30"/>
+            <circle cx="40" cy="40" r="20" stroke-dasharray="3 4"/>
+            <text x="40" y="36" text-anchor="middle" font-family="Fraunces, serif" font-size="14" fill="currentColor" opacity="0.5">3 7</text>
+            <text x="40" y="52" text-anchor="middle" font-family="Fraunces, serif" font-size="14" fill="currentColor" opacity="0.5">2 9</text>
+          </svg>
+          <h4>Awaiting Your Birth Date</h4>
+          <p>Enter the day, month, and year you were born. Your Moolank and Bhagyank will be revealed instantly.</p>
+        </div>
+
+        <div class="results-content" id="results">
+          <div class="result-header">
+            <div class="eyebrow-local">◆ Your Core Numbers ◆</div>
+            <h3 id="resultName">Your Numerology Reading</h3>
+          </div>
+
+          <div class="numbers-row">
+            <div class="number-card">
+              <div class="label">Life Path</div>
+              <div class="term">Moolank</div>
+              <div class="number-circle" id="moolankNum">0</div>
+              <div class="desc">Derived from your date of birth — reveals your innate nature.</div>
+            </div>
+            <div class="number-card">
+              <div class="label">Destiny</div>
+              <div class="term">Bhagyank</div>
+              <div class="number-circle" id="bhagyankNum">0</div>
+              <div class="desc">Derived from your full birth date — reveals your life purpose.</div>
+            </div>
+          </div>
+
+          <div class="interpretation" id="moolankInterp">
+            <h4>Your Moolank: <em id="moolankTitle"></em></h4>
+            <p id="moolankDesc"></p>
+            <div class="trait-chips" id="moolankChips"></div>
+          </div>
+
+          <div class="interpretation" id="bhagyankInterp">
+            <h4>Your Bhagyank: <em id="bhagyankTitle"></em></h4>
+            <p id="bhagyankDesc"></p>
+            <div class="trait-chips" id="bhagyankChips"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WHAT THE NUMBERS MEAN -->
+<section class="numbers-meaning-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-kicker">Reference Guide</div>
+      <h2 class="section-title">What Each <em>Number</em> Means</h2>
+      <p class="section-sub">In Vedic numerology, every number from 1 to 9 carries a distinct signature — ruled by a planet, and associated with specific qualities.</p>
+    </div>
+
+    <div class="meaning-grid">
+      <div class="mn-cell"><div class="n">1</div><h4>The Leader</h4><div class="planet">Sun · Surya</div><p>Independent, original, ambitious. Natural pioneers and authority figures, destined to lead and innovate.</p></div>
+      <div class="mn-cell"><div class="n">2</div><h4>The Diplomat</h4><div class="planet">Moon · Chandra</div><p>Sensitive, cooperative, intuitive. Peacemakers who thrive in partnership and emotional depth.</p></div>
+      <div class="mn-cell"><div class="n">3</div><h4>The Communicator</h4><div class="planet">Jupiter · Guru</div><p>Expressive, wise, creative. Teachers, writers, and philosophers who inspire through ideas and words.</p></div>
+      <div class="mn-cell"><div class="n">4</div><h4>The Builder</h4><div class="planet">Rahu · North Node</div><p>Practical, disciplined, unconventional. Hard workers who construct enduring foundations against the odds.</p></div>
+      <div class="mn-cell"><div class="n">5</div><h4>The Free Spirit</h4><div class="planet">Mercury · Budh</div><p>Adaptable, curious, versatile. Travelers and communicators who need variety and intellectual stimulation.</p></div>
+      <div class="mn-cell"><div class="n">6</div><h4>The Nurturer</h4><div class="planet">Venus · Shukra</div><p>Loving, aesthetic, responsible. Caretakers of family, beauty, and harmony in all they touch.</p></div>
+      <div class="mn-cell"><div class="n">7</div><h4>The Seeker</h4><div class="planet">Ketu · South Node</div><p>Spiritual, introspective, analytical. Mystics and researchers drawn to truth beyond the material surface.</p></div>
+      <div class="mn-cell"><div class="n">8</div><h4>The Executive</h4><div class="planet">Saturn · Shani</div><p>Powerful, disciplined, karmic. Masters of material success through persistent effort and responsibility.</p></div>
+      <div class="mn-cell"><div class="n">9</div><h4>The Humanitarian</h4><div class="planet">Mars · Mangal</div><p>Passionate, courageous, universal. Warriors and healers devoted to causes larger than themselves.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-wrap">
+      <div class="eyebrow" style="justify-content: center; margin-bottom: 20px;">Go Deeper</div>
+      <h2>Ready to Master <em>The Numbers</em>?</h2>
+      <p>The Moolank and Bhagyank are just the beginning. Our 3-month Vedic Numerology course teaches name numerology, personal year cycles, business naming, and the complete art of professional consultation.</p>
+      <div style="display: inline-flex; gap: 14px; flex-wrap: wrap; justify-content: center;">
+        <a href="course-numerology.html" class="btn btn-gold">Explore Numerology Course →</a>
+        <a href="contact.html" class="btn btn-ghost">Talk to a Counsellor</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+    <div class="container">
+      <div class="foot-grid">
+        <div class="foot-about">
+          <a href="index.html" class="logo">
+            <div class="logo-mark">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--gold-bright);">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"/>
+              </svg>
+            </div>
+            <div class="logo-text">Academy of<br><span>Vedic Vidya</span></div>
+          </a>
+          <p>India's leading online academy for Vedic &amp; Occult sciences. Powered by SkillEnable EduTech Pvt Ltd. Registered under Ministry of Corporate Affairs, Government of India. Recognized by DPIIT as a Startup India company.</p>
+          <div class="socials">
+            <a href="#" class="soc-btn" aria-label="Instagram">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="16" height="16" rx="4"/><circle cx="10" cy="10" r="4"/><circle cx="14.5" cy="5.5" r="0.8" fill="currentColor"/></svg>
+            </a>
+            <a href="#" class="soc-btn" aria-label="YouTube">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="4" width="18" height="12" rx="3"/><path d="M8 7l5 3-5 3z" fill="currentColor"/></svg>
+            </a>
+            <a href="#" class="soc-btn" aria-label="Facebook">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 10h3l.5-3H12V5.5c0-1 .5-1.5 1.5-1.5H16V1h-3c-2.5 0-4 1.5-4 4v2H6v3h3v8h3v-8z" fill="currentColor"/></svg>
+            </a>
+            <a href="https://wa.me/918100668080" class="soc-btn" aria-label="WhatsApp">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 2a8 8 0 00-7 12l-1 4 4-1a8 8 0 107-15z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="foot-col">
+          <h5>Popular Courses</h5>
+          <ul>
+            <li><a href="course-astrology.html">Vedic Astrology</a></li>
+            <li><a href="course-numerology.html">Vedic Numerology</a></li>
+            <li><a href="course-tarot.html">Tarot Reading</a></li>
+            <li><a href="course-vastu.html">Vastu Shastra</a></li>
+            <li><a href="course-reiki.html">Reiki Healing</a></li>
+            <li><a href="course-kp.html">KP Astrology</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="horoscope.html">Weekly Horoscope</a></li>
+            <li><a href="numerology-calculator.html">Numerology Calculator</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="#">Press Releases</a></li>
+            <li><a href="#">Become an Instructor</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h5>Contact</h5>
+          <ul>
+            <li><a href="tel:+917439041439">+91 74390 41439</a></li>
+            <li><a href="mailto:admin@academyofvedicvidya.com">admin@academyofvedicvidya.com</a></li>
+            <li style="color: #a89d87; font-size: 13.5px; line-height: 1.6;">21 Ballygunge Place,<br>Opposite Experimenter,<br>Ballygunge, Kolkata — 700019<br>West Bengal, India</li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <div>© 2026 Academy of Vedic Vidya · All Rights Reserved</div>
+        <div>Privacy Policy · Terms of Use · Powered by SkillEnable EduTech Pvt Ltd</div>
+      </div>
+    </div>
+  </footer>
+<script>
+  // Populate day & year dropdowns
+  const daySel = document.getElementById('dayInput');
+  for (let d = 1; d <= 31; d++) {
+    const opt = document.createElement('option');
+    opt.value = d; opt.textContent = String(d).padStart(2, '0');
+    daySel.appendChild(opt);
+  }
+  const yearSel = document.getElementById('yearInput');
+  const currentYear = new Date().getFullYear();
+  for (let y = currentYear; y >= 1930; y--) {
+    const opt = document.createElement('option');
+    opt.value = y; opt.textContent = y;
+    yearSel.appendChild(opt);
+  }
+
+  // Reduce to single digit (Vedic method — don't reduce master numbers for display)
+  function reduceSingle(n) {
+    while (n > 9) {
+      n = String(n).split('').reduce((a, b) => a + parseInt(b), 0);
+    }
+    return n;
+  }
+
+  // Number meanings data
+  const numberData = {
+    1: { title: 'The Leader · Surya', desc: 'You are born to lead. Your Moolank/Bhagyank of 1 marks a soul that naturally steps forward, creates something original, and refuses to be a follower. Ruled by the Sun, you carry vitality, ambition, and a distinct identity wherever you go. The challenge: balance your individualism with the humility to listen.', traits: ['Leadership', 'Originality', 'Ambition', 'Independence', 'Creativity'] },
+    2: { title: 'The Diplomat · Chandra', desc: 'You are the peacemaker, the mediator, the one who feels what others do not say. Ruled by the Moon, your gift is sensitivity and cooperation. You thrive in partnership and suffer in isolation. The challenge: develop inner stability so your moods do not dictate your decisions.', traits: ['Intuition', 'Cooperation', 'Sensitivity', 'Nurturing', 'Emotional Depth'] },
+    3: { title: 'The Communicator · Guru', desc: 'You are the teacher, the storyteller, the one who finds wisdom and shares it generously. Ruled by Jupiter, you have a natural expansiveness — in ideas, in humor, in spirit. The challenge: discipline your scattered energies so your gifts land with real impact.', traits: ['Expression', 'Wisdom', 'Optimism', 'Creativity', 'Teaching'] },
+    4: { title: 'The Builder · Rahu', desc: 'You are the foundation-layer, the one who creates structure where none existed. Ruled by Rahu, you often work against convention and succeed through sheer persistence. Your path is harder than most, but what you build will last. The challenge: trust the slow and steady over the quick and dramatic.', traits: ['Hard Work', 'Discipline', 'Unconventional', 'Resilient', 'Practical'] },
+    5: { title: 'The Free Spirit · Budh', desc: 'You are adaptable, curious, and made for motion. Ruled by Mercury, you learn quickly, communicate effortlessly, and thrive on variety. Travel, ideas, and diverse experiences feed you. The challenge: commit deeply enough to finish what you start before the next interest calls.', traits: ['Adaptability', 'Curiosity', 'Communication', 'Freedom', 'Versatility'] },
+    6: { title: 'The Nurturer · Shukra', desc: 'You are the caretaker of beauty, love, and family. Ruled by Venus, you have a natural aesthetic sense and a deep capacity for care. Home, relationships, and creative expression are where you flourish. The challenge: care for yourself with the same attention you give others.', traits: ['Love', 'Aesthetics', 'Responsibility', 'Harmony', 'Devotion'] },
+    7: { title: 'The Seeker · Ketu', desc: 'You are the mystic, the introvert, the one who sees past surfaces. Ruled by Ketu, you are drawn to research, spirituality, and solitude. You need time alone to process the world. The challenge: balance your inner search with enough connection to share what you discover.', traits: ['Spirituality', 'Analysis', 'Introspection', 'Wisdom', 'Mystery'] },
+    8: { title: 'The Executive · Shani', desc: 'You are destined for material mastery through disciplined effort. Ruled by Saturn, you carry karmic weight and are built to handle responsibility. Success comes late but lasts long. The challenge: soften your intensity with compassion, and remember that power serves love, not the reverse.', traits: ['Authority', 'Discipline', 'Ambition', 'Responsibility', 'Power'] },
+    9: { title: 'The Humanitarian · Mangal', desc: 'You are the warrior for causes, the passionate lover of humanity, the one who burns bright for what matters. Ruled by Mars, you have intensity, courage, and a heart that holds multitudes. The challenge: channel your fire into sustained service rather than burning out in dramatic bursts.', traits: ['Passion', 'Courage', 'Humanitarianism', 'Energy', 'Selflessness'] },
+    11: { title: 'The Illuminator · Master Number', desc: 'You carry a master number — one of the most powerful vibrations in numerology. 11 is the intuitive visionary, the spiritual messenger, the one who brings light into darkness. Your sensitivity is extreme, your intuition unmistakable. The challenge: honor the responsibility this number carries. Master numbers are not always easy to live with.', traits: ['Visionary', 'Intuition', 'Inspiration', 'Illumination', 'Master Number'] },
+    22: { title: 'The Master Builder · Master Number', desc: 'You carry the master number 22 — the most powerful in traditional numerology. You are here to build something of lasting, even global, significance. Your potential is enormous, but so is the test. The challenge: do not shrink from your purpose, and do not inflate it either. Quiet service transforms the world.', traits: ['Master Builder', 'Vision', 'Global Impact', 'Manifestation', 'Master Number'] }
+  };
+
+  // Calculate logic
+  document.getElementById('calcBtn').addEventListener('click', () => {
+    const day = parseInt(document.getElementById('dayInput').value);
+    const month = parseInt(document.getElementById('monthInput').value);
+    const year = parseInt(document.getElementById('yearInput').value);
+    const name = document.getElementById('nameInput').value.trim();
+
+    if (!day || !month || !year) {
+      alert('Please fill in your complete date of birth.');
+      return;
+    }
+
+    // Moolank = sum of digits of day reduced to single digit
+    let dayDigits = String(day).split('').reduce((a, b) => a + parseInt(b), 0);
+    const moolank = reduceSingle(dayDigits);
+
+    // Bhagyank = sum of all digits of full date reduced to single digit
+    const fullSum = String(day).split('').reduce((a,b) => a+parseInt(b), 0) +
+                    String(month).split('').reduce((a,b) => a+parseInt(b), 0) +
+                    String(year).split('').reduce((a,b) => a+parseInt(b), 0);
+    const bhagyank = reduceSingle(fullSum);
+
+    // Show results
+    document.getElementById('placeholder').style.display = 'none';
+    document.getElementById('results').classList.add('active');
+    document.getElementById('resultName').textContent = name ? `${name}'s Numbers` : 'Your Numerology Reading';
+    document.getElementById('moolankNum').textContent = moolank;
+    document.getElementById('bhagyankNum').textContent = bhagyank;
+
+    // Populate interpretations
+    const m = numberData[moolank];
+    const b = numberData[bhagyank];
+    document.getElementById('moolankTitle').textContent = m.title;
+    document.getElementById('moolankDesc').textContent = m.desc;
+    document.getElementById('moolankChips').innerHTML = m.traits.map(t => `<span class="trait-chip">${t}</span>`).join('');
+    document.getElementById('bhagyankTitle').textContent = b.title;
+    document.getElementById('bhagyankDesc').textContent = b.desc;
+    document.getElementById('bhagyankChips').innerHTML = b.traits.map(t => `<span class="trait-chip">${t}</span>`).join('');
+
+    // Scroll into view on mobile
+    if (window.innerWidth < 1024) {
+      document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+</script>
+</body>
+</html>

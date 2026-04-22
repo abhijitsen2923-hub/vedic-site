@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vedic Numerology Course — Academy of Vedic Vidya</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  /* Hero layout */
+  .course-hero { padding: 60px 0 40px; position: relative; }
+  .course-hero-grid {
+    display: grid; grid-template-columns: 1.4fr 1fr; gap: 60px; align-items: center;
+  }
+  .tag-row {
+    display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px;
+  }
+  .tag {
+    padding: 6px 14px; border: 1px solid var(--border-gold);
+    color: var(--gold-bright); font-size: 11px;
+    letter-spacing: 2px; text-transform: uppercase;
+    border-radius: 2px;
+  }
+  .tag.filled { background: var(--gold); color: #1a0f00; font-weight: 600; }
+
+  .hero-meta {
+    display: flex; gap: 40px; margin-top: 32px; flex-wrap: wrap;
+  }
+  .hero-meta-item .label {
+    font-size: 10px; letter-spacing: 2.5px;
+    text-transform: uppercase; color: var(--gold); margin-bottom: 6px;
+  }
+  .hero-meta-item .value {
+    font-family: var(--serif); font-size: 22px;
+    color: #faf5ea; font-weight: 500;
+  }
+
+  .course-visual-hero {
+    position: relative; aspect-ratio: 1;
+    max-width: 460px; margin: 0 auto; width: 100%;
+    display: grid; place-items: center;
+  }
+  .cv-ring { position: absolute; inset: 0; border: 1px solid var(--border-gold); border-radius: 50%; animation: rotate 60s linear infinite; }
+  .cv-ring::before { content:''; position: absolute; inset: 10%; border: 1px dashed var(--border-gold); border-radius: 50%; }
+  .cv-ring::after { content:''; position: absolute; inset: 22%; border: 1px solid var(--border-subtle); border-radius: 50%; }
+  @keyframes rotate { to { transform: rotate(360deg); } }
+  .cv-outer { position: absolute; inset: -8%; border: 1px dashed var(--border-gold); border-radius: 50%; animation: rotate 180s linear infinite reverse; }
+  .cv-center {
+    width: 55%; aspect-ratio: 1; border-radius: 50%;
+    background: radial-gradient(circle, #f0c878, #d4a24c 40%, transparent 70%);
+    display: grid; place-items: center;
+    box-shadow: 0 0 80px rgba(240,200,120,0.5);
+    animation: pulse 4s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+  .cv-glyph { font-size: 88px; font-family: var(--serif); color: #2a1500; font-weight: 700; }
+  .zodiac { position: absolute; inset: 8%; pointer-events: none; }
+  .zodiac span {
+    position: absolute; top: 50%; left: 50%;
+    font-size: 20px; color: var(--gold-bright);
+    font-family: var(--serif);
+  }
+
+  /* Stats bar */
+  .stat-bar { padding: 40px 0; }
+  .stat-bar-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .sb-item {
+    padding: 32px 24px; text-align: center;
+    border-right: 1px solid var(--border-subtle);
+  }
+  .sb-item:last-child { border-right: none; }
+  .sb-num {
+    font-family: var(--serif); font-size: 36px;
+    color: var(--gold-bright); font-weight: 400;
+    line-height: 1; margin-bottom: 6px;
+  }
+  .sb-label {
+    font-size: 11px; letter-spacing: 2px;
+    text-transform: uppercase; color: #a89d87;
+  }
+
+  /* About course */
+  .about-course-section { padding: 80px 0; }
+  .about-course-grid {
+    display: grid; grid-template-columns: 1.2fr 1fr; gap: 80px; align-items: center;
+  }
+  .about-course-text h2 {
+    font-family: var(--serif); font-size: clamp(30px, 3.2vw, 42px);
+    color: #faf5ea; font-weight: 400;
+    line-height: 1.15; letter-spacing: -0.5px; margin-bottom: 24px;
+  }
+  .about-course-text h2 em { font-style: italic; color: var(--gold-bright); }
+  .about-course-text p {
+    font-size: 15.5px; color: #c4bba8;
+    line-height: 1.8; margin-bottom: 18px;
+  }
+  .features-small {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px;
+  }
+  .fs-item {
+    padding: 20px; border: 1px solid var(--border-subtle);
+    border-radius: 2px; display: flex; gap: 14px; align-items: center;
+    transition: all 0.3s;
+  }
+  .fs-item:hover { border-color: var(--gold); }
+  .fs-item svg { width: 28px; height: 28px; color: var(--gold-bright); flex-shrink: 0; }
+  .fs-item strong { font-family: var(--serif); font-size: 16px; color: #faf5ea; font-weight: 500; display: block; margin-bottom: 2px; }
+  .fs-item span { font-size: 12px; color: #a89d87; }
+
+  /* Curriculum */
+  .curriculum-section { padding: 80px 0; background: radial-gradient(ellipse at top, rgba(212,162,76,0.04), transparent 60%); }
+  .curriculum-wrap {
+    max-width: 900px; margin: 0 auto;
+  }
+  .module {
+    margin-bottom: 40px;
+  }
+  .module-header {
+    display: flex; align-items: center; gap: 24px;
+    padding-bottom: 20px; border-bottom: 1px solid var(--border-gold);
+    margin-bottom: 20px;
+  }
+  .module-num {
+    width: 48px; height: 48px; flex-shrink: 0;
+    border: 1px solid var(--gold); border-radius: 50%;
+    display: grid; place-items: center;
+    font-family: var(--serif); font-style: italic;
+    font-size: 18px; color: var(--gold-bright);
+    background: rgba(212,162,76,0.05);
+  }
+  .module-title-row { flex: 1; }
+  .module-name {
+    font-family: var(--serif); font-size: 24px;
+    color: #faf5ea; font-weight: 500; letter-spacing: -0.3px;
+  }
+  .module-duration {
+    font-size: 12px; color: var(--gold); letter-spacing: 2px;
+    text-transform: uppercase; margin-top: 4px;
+  }
+
+  .topic {
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 14px 0;
+  }
+  .topic:last-child { border-bottom: none; }
+  .topic-head {
+    display: flex; justify-content: space-between; align-items: center;
+    cursor: pointer; padding: 6px 0;
+  }
+  .topic-head h4 {
+    font-family: var(--serif); font-size: 18px;
+    color: #e8e0d0; font-weight: 500;
+  }
+  .topic-toggle {
+    width: 28px; height: 28px; flex-shrink: 0;
+    border: 1px solid var(--border-gold); border-radius: 50%;
+    display: grid; place-items: center;
+    color: var(--gold-bright);
+    transition: all 0.3s;
+    font-size: 14px;
+  }
+  .topic.open .topic-toggle { background: var(--gold); color: #1a0f00; transform: rotate(45deg); }
+  .topic-body {
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.4s;
+  }
+  .topic.open .topic-body { max-height: 1000px; padding: 14px 0 8px; }
+  .topic-body ul { list-style: none; padding-left: 18px; }
+  .topic-body li {
+    padding: 6px 0; font-size: 14px; color: #a89d87;
+    position: relative; line-height: 1.6;
+  }
+  .topic-body li::before {
+    content: '◆'; position: absolute; left: -18px;
+    color: var(--gold); font-size: 8px; top: 11px;
+  }
+
+  /* Who is it for */
+  .who-section { padding: 80px 0; }
+  .who-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
+  }
+  .who-col {
+    background: linear-gradient(145deg, #0f0b22, #0a0618);
+    border: 1px solid var(--border-subtle);
+    padding: 48px; border-radius: 4px;
+  }
+  .who-col h3 {
+    font-family: var(--serif); font-size: 26px;
+    color: #faf5ea; font-weight: 500;
+    margin-bottom: 24px; letter-spacing: -0.3px;
+  }
+  .who-col h3 em { font-style: italic; color: var(--gold-bright); }
+  .who-list { list-style: none; }
+  .who-list li {
+    padding: 14px 0; display: flex; gap: 14px; align-items: flex-start;
+    border-bottom: 1px solid var(--border-subtle);
+    font-size: 14.5px; color: #d8cfbd; line-height: 1.6;
+  }
+  .who-list li:last-child { border-bottom: none; }
+  .who-list .mark {
+    width: 22px; height: 22px; flex-shrink: 0;
+    border: 1px solid var(--gold); border-radius: 50%;
+    display: grid; place-items: center;
+    color: var(--gold-bright); font-size: 11px; margin-top: 2px;
+  }
+
+  /* Process */
+  .process-section { padding: 80px 0; background: radial-gradient(ellipse at bottom, rgba(212,162,76,0.04), transparent 60%); }
+  .process-row {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    position: relative;
+  }
+  .process-step {
+    padding: 36px;
+    background: var(--bg-card); border: 1px solid var(--border-subtle);
+    border-radius: 4px;
+    position: relative;
+    transition: all 0.3s;
+  }
+  .process-step:hover { border-color: var(--gold); }
+  .ps-num {
+    font-family: var(--serif); font-style: italic;
+    font-size: 48px; color: var(--gold); opacity: 0.6;
+    line-height: 1; margin-bottom: 16px; font-weight: 400;
+  }
+  .process-step h4 {
+    font-family: var(--serif); font-size: 22px; color: #faf5ea;
+    font-weight: 500; margin-bottom: 10px;
+  }
+  .process-step p {
+    font-size: 14px; color: #a89d87; line-height: 1.7;
+  }
+
+  /* Testimonials */
+  .testimonials-section {
+    padding: 100px 0;
+    background: radial-gradient(ellipse at bottom, rgba(212,162,76,0.04), transparent 60%);
+  }
+  .testi-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  }
+  .testi-card {
+    background: var(--bg-card); border: 1px solid var(--border-subtle);
+    padding: 36px 32px; border-radius: 4px; position: relative;
+  }
+  .testi-quote {
+    font-family: var(--serif); font-style: italic;
+    color: var(--gold); font-size: 56px; line-height: 0.7;
+    position: absolute; top: 20px; right: 28px; opacity: 0.5;
+  }
+  .testi-text {
+    font-family: var(--serif); font-size: 15.5px; color: #d8cfbd;
+    line-height: 1.65; font-style: italic; margin-bottom: 28px;
+  }
+  .testi-meta {
+    display: flex; align-items: center; gap: 14px;
+    padding-top: 24px; border-top: 1px solid var(--border-subtle);
+  }
+  .testi-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--accent-rose));
+    display: grid; place-items: center;
+    font-family: var(--serif); font-weight: 500; color: #1a0f00; font-size: 16px;
+  }
+  .testi-meta .name { font-weight: 500; color: #faf5ea; font-size: 14px; }
+  .testi-meta .role { font-size: 11px; color: var(--gold); letter-spacing: 1px; }
+  .stars { display: flex; gap: 3px; margin-bottom: 14px; color: var(--gold-bright); font-size: 13px; }
+
+  /* FAQ */
+  .faq-section { padding: 80px 0; }
+  .faq-wrap { max-width: 820px; margin: 0 auto; }
+  .faq {
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 8px 0;
+  }
+  .faq-q {
+    padding: 20px 0; cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center; gap: 20px;
+  }
+  .faq-q h4 {
+    font-family: var(--serif); font-size: 19px; color: #e8e0d0;
+    font-weight: 500; letter-spacing: -0.2px;
+  }
+  .faq-toggle {
+    width: 32px; height: 32px; flex-shrink: 0;
+    border: 1px solid var(--border-gold); border-radius: 50%;
+    display: grid; place-items: center;
+    color: var(--gold-bright);
+    transition: all 0.3s;
+  }
+  .faq.open .faq-toggle { background: var(--gold); color: #1a0f00; transform: rotate(45deg); }
+  .faq-a {
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.4s, padding 0.4s;
+  }
+  .faq.open .faq-a { max-height: 400px; padding: 0 0 22px; }
+  .faq-a p {
+    font-size: 14.5px; color: #a89d87;
+    line-height: 1.7; max-width: 680px;
+  }
+
+  /* CTA */
+  .cta-section { padding: 80px 0 100px; }
+  .cta-wrap {
+    background: radial-gradient(ellipse at top left, rgba(212,162,76,0.15), transparent 60%), linear-gradient(145deg, #1a1535, #0a0618);
+    border: 1px solid var(--border-gold);
+    padding: 72px 60px; border-radius: 4px;
+    position: relative; overflow: hidden;
+  }
+  .cta-wrap::before, .cta-wrap::after {
+    content: ''; position: absolute; border-radius: 50%;
+    border: 1px solid var(--border-gold);
+  }
+  .cta-wrap::before { bottom: -80px; right: -80px; width: 300px; height: 300px; }
+  .cta-wrap::after { bottom: -120px; right: -120px; width: 380px; height: 380px; border-style: dashed; }
+  .cta-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
+    position: relative; z-index: 2;
+  }
+  .cta-left h2 {
+    font-family: var(--serif); font-size: clamp(30px, 3.5vw, 42px);
+    color: #faf5ea; font-weight: 400; line-height: 1.1;
+    margin-bottom: 20px; letter-spacing: -0.5px;
+  }
+  .cta-left h2 em { font-style: italic; color: var(--gold-bright); }
+  .cta-left p {
+    font-size: 15px; color: #c4bba8;
+    line-height: 1.7; margin-bottom: 28px;
+  }
+  .cta-form {
+    background: rgba(5,3,16,0.8);
+    border: 1px solid var(--border-gold);
+    padding: 32px; border-radius: 4px;
+  }
+  .cta-form h3 { font-family: var(--serif); font-size: 22px; color: #faf5ea; margin-bottom: 8px; font-weight: 500; }
+  .cta-form .sub { font-size: 13px; color: #a89d87; margin-bottom: 22px; }
+  .btn-submit { width: 100%; padding: 16px; justify-content: center; margin-top: 4px; }
+
+  @media (max-width: 1024px) {
+    .course-hero-grid, .about-course-grid, .cta-grid { grid-template-columns: 1fr; gap: 40px; }
+    .who-grid, .process-row { grid-template-columns: 1fr; gap: 20px; }
+    .stat-bar-grid { grid-template-columns: repeat(2, 1fr); }
+    .sb-item:nth-child(2) { border-right: none; }
+    .sb-item:nth-child(1), .sb-item:nth-child(2) { border-bottom: 1px solid var(--border-subtle); }
+    .testi-grid { grid-template-columns: 1fr; }
+    .features-small { grid-template-columns: 1fr; }
+    .cta-wrap { padding: 48px 28px; }
+  }
+  @media (max-width: 640px) {
+    .who-col, .cta-form { padding: 28px; }
+    .hero-meta { gap: 24px; }
+  }
+</style>
+</head>
+<body data-active="courses">
+<div class="starfield"></div>
+<header>
+    <div class="container nav">
+      <a href="index.html" class="logo">
+        <div class="logo-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--gold-bright);">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"/>
+          </svg>
+        </div>
+        <div class="logo-text">Academy of<br><span>Vedic Vidya</span></div>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="courses.html" class="active">Courses</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="horoscope.html">Tools</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-cta">
+        <a href="tel:+917439041439" class="btn btn-ghost">Call Now</a>
+        <a href="contact.html" class="btn btn-gold">Enroll Now →</a>
+      </div>
+    </div>
+  </header>
+
+<!-- HERO -->
+<section class="course-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a><span>·</span><a href="courses.html">Courses</a><span>·</span>Vedic Numerology</div>
+
+    <div class="course-hero-grid">
+      <div>
+        <div class="tag-row">
+          <span class="tag filled">★ Bestseller</span>
+          <span class="tag">Certified</span>
+          <span class="tag">All Levels</span>
+          <span class="tag">Live Online</span>
+        </div>
+        <h1 class="page-title" style="margin-bottom: 20px;">Professional<br><em>Vedic Numerology</em> Course</h1>
+        <p class="page-intro">Unlock the hidden language of numbers. Learn Vedic Numerology from its ancient foundations to modern application — revealing personality, destiny, career, and life patterns.</p>
+
+        <div class="hero-meta">
+          <div class="hero-meta-item">
+            <div class="label">Duration</div>
+            <div class="value">3 Months</div>
+          </div>
+          <div class="hero-meta-item">
+            <div class="label">Format</div>
+            <div class="value">100% Live</div>
+          </div>
+          <div class="hero-meta-item">
+            <div class="label">Language</div>
+            <div class="value">English / Hindi</div>
+          </div>
+          <div class="hero-meta-item">
+            <div class="label">Rating</div>
+            <div class="value">4.8 ★</div>
+          </div>
+        </div>
+
+        <div style="margin-top: 36px; display: flex; gap: 14px; flex-wrap: wrap;">
+          <a href="#enroll" class="btn btn-gold">Enroll Now →</a>
+          <a href="#curriculum" class="btn btn-ghost">View Curriculum</a>
+        </div>
+      </div>
+
+      <div class="course-visual-hero">
+        <div class="cv-outer"></div>
+        <div class="cv-ring"></div>
+        <div class="cv-center">
+          <div class="cv-glyph" style="font-size: 70px; letter-spacing: -4px;">3 7<br>2 9</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STAT BAR -->
+<section class="stat-bar">
+  <div class="container">
+    <div class="stat-bar-grid">
+      <div class="sb-item"><div class="sb-num">1,00,000+</div><div class="sb-label">Students Enrolled</div></div>
+      <div class="sb-item"><div class="sb-num">50+</div><div class="sb-label">Countries</div></div>
+      <div class="sb-item"><div class="sb-num">1,500+</div><div class="sb-label">Successful Batches</div></div>
+      <div class="sb-item"><div class="sb-num">4.8 ★</div><div class="sb-label">On Google Reviews</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-course-section">
+  <div class="container">
+    <div class="about-course-grid">
+      <div class="about-course-text">
+        <div class="eyebrow left">About This Course</div>
+        <h2>The most trusted <em>Numerology</em> program online.</h2>
+        <p>Our Vedic Numerology course unveils the mystical science of numbers and their influence on every dimension of life. Built on classical Indian numerological principles and enriched with modern analytical frameworks, the curriculum guides you through number calculation, name analysis, date harmonics, and predictive techniques.</p>
+        <p>Through structured lessons and real case studies, you'll learn how numbers shape personality, relationships, career paths, and life events. By completion, you'll be equipped to offer professional number-based consultations and name-correction services.</p>
+      </div>
+      <div class="features-small">
+        <div class="fs-item">
+          <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="14" cy="14" r="11"/><path d="M14 8v6l4 3"/></svg>
+          <div><strong>Live Classes</strong><span>Real-time Zoom sessions</span></div>
+        </div>
+        <div class="fs-item">
+          <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M14 3l3 7h7l-5.5 4.5L20 22l-6-4-6 4 1.5-7.5L4 10h7z"/></svg>
+          <div><strong>Certificate</strong><span>Globally recognized</span></div>
+        </div>
+        <div class="fs-item">
+          <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="14" cy="10" r="5"/><path d="M6 24c1-5 5-8 8-8s7 3 8 8"/></svg>
+          <div><strong>1:1 Mentorship</strong><span>Personal guidance</span></div>
+        </div>
+        <div class="fs-item">
+          <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="5" y="8" width="18" height="14" rx="2"/><path d="M9 12h10M9 16h7"/></svg>
+          <div><strong>Case Studies</strong><span>Real-world practice</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CURRICULUM -->
+<section class="curriculum-section" id="curriculum">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-kicker">Curriculum</div>
+      <h2 class="section-title">The <em>Complete</em> Syllabus</h2>
+      <p class="section-sub">Two structured modules spanning 3 months — from number basics to professional name correction.</p>
+    </div>
+
+    <div class="curriculum-wrap">
+
+      <div class="module">
+        <div class="module-header">
+          <div class="module-num">I</div>
+          <div class="module-title-row">
+            <div class="module-name">Foundations of Vedic Numerology</div>
+            <div class="module-duration">◆ 1.5 Months · Core Principles</div>
+          </div>
+        </div>
+        <div class="topic open">
+          <div class="topic-head"><h4>Introduction to Numerology</h4><div class="topic-toggle">+</div></div>
+          <div class="topic-body">
+            <ul><li>What is numerology and its ancient origins</li><li>Difference between Vedic, Chaldean, and Pythagorean systems</li><li>The history and evolution of number science</li><li>Numerology's relationship with astrology and Vastu</li></ul>
+          </div>
+        </div><div class="topic">
+          <div class="topic-head"><h4>The 9 Primary Numbers & Their Energies</h4><div class="topic-toggle">+</div></div>
+          <div class="topic-body">
+            <ul><li>Character of each number from 1 to 9</li><li>Ruling planets and their influence</li><li>Positive and negative traits of each number</li><li>Number compatibility and conflict</li></ul>
+          </div>
+        </div><div class="topic">
+          <div class="topic-head"><h4>Calculating Your Core Numbers</h4><div class="topic-toggle">+</div></div>
+          <div class="topic-body">
+            <ul><li>Life Path (Moolank) number calculation</li><li>Destiny (Bhagyank) number calculation</li><li>Name number analysis (Chaldean method)</li><li>Birth date decoding and interpretation</li></ul>
+          </div>
+        </div><div class="topic">
+          <div class="topic-head"><h4>Master Numbers & Special Cases</h4><div class="topic-toggle">+</div></div>
+          <div class="topic-body">
+            <ul><li>Understanding master numbers 11, 22, 33</li><li>Karmic numbers and their lessons</li><li>Hidden numbers in your chart</li></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="module">
+        <div class="module-header">
+          <div class="module-num">II</div>
+          <div class="module-title-row">
+            <div class="module-name">Advanced Applications & Consultation</div>
+            <div class="module-duration">◆ 1.5 Months · Professional Practice</div>
+          </div>
+        </div>
+        <div class="topic">
+          <div class="topic-head"><h4>Name Correction Science</h4><div class="topic-toggle">+</div></div>
+          <div class="topic-body">
+            <ul><li>Why name spelling matters</li><li>Evaluating current name vibration</li><li>Calculating optimal name corrections</li><li>Signature analysis and correction</li></ul>
+          </div>
+        </div><div class="topic">
+          <div class="topic-head"><h4>Personal Year & Life Cycles</h4><div class="topic-toggle">+</div></div>
+          <div class="topic-body">
+            <ul><li>Personal year, month, and day calculations</li><li>Nine-year cycles and peak periods</li><li>Pinnacles and challenges</li><li>Timing important decisions</li></ul>
+          </div>
+        </div><div class="topic">
+          <div class="topic-head"><h4>Business & Relationship Numerology</h4><div class="topic-toggle">+</div></div>
+          <div class="topic-body">
+            <ul><li>Business name selection and correction</li><li>Brand naming principles</li><li>Partnership compatibility</li><li>Marriage and relationship matching by numbers</li></ul>
+          </div>
+        </div><div class="topic">
+          <div class="topic-head"><h4>Vastu & Numerology Integration</h4><div class="topic-toggle">+</div></div>
+          <div class="topic-body">
+            <ul><li>House number analysis</li><li>Mobile number and vehicle number selection</li><li>Bank account and lucky number guidance</li><li>Professional consultation framework</li></ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WHO IS THIS FOR -->
+<section class="who-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-kicker">Is This For You?</div>
+      <h2 class="section-title">Designed For <em>Every Seeker</em></h2>
+    </div>
+
+    <div class="who-grid">
+      <div class="who-col">
+        <h3>Perfect <em>if you…</em></h3>
+        <ul class="who-list">
+          <li><span class="mark">✓</span>Have always felt drawn to astrology but didn't know where to start</li>
+          <li><span class="mark">✓</span>Want to move beyond surface-level apps and learn the real science</li>
+          <li><span class="mark">✓</span>Are interested in building a professional consultancy practice</li>
+          <li><span class="mark">✓</span>Want to read charts for yourself, family, and friends with confidence</li>
+          <li><span class="mark">✓</span>Are a curious student, homemaker, working professional, or retiree</li>
+        </ul>
+      </div>
+
+      <div class="who-col">
+        <h3>After <em>completing</em>, you'll…</h3>
+        <ul class="who-list">
+          <li><span class="mark">★</span>Construct and interpret any birth chart with accuracy</li>
+          <li><span class="mark">★</span>Predict events using transits, dashas, and yogas</li>
+          <li><span class="mark">★</span>Offer remedies grounded in Vedic tradition</li>
+          <li><span class="mark">★</span>Consult clients with confidence and clarity</li>
+          <li><span class="mark">★</span>Earn a globally recognized certificate to build credibility</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-kicker">Admission Process</div>
+      <h2 class="section-title">Three Steps to <em>Begin</em></h2>
+    </div>
+
+    <div class="process-row">
+      <div class="process-step">
+        <div class="ps-num">i.</div>
+        <h4>Submit Application</h4>
+        <p>Fill out the application form with your contact details and course preference to start your journey.</p>
+      </div>
+      <div class="process-step">
+        <div class="ps-num">ii.</div>
+        <h4>Application Review</h4>
+        <p>Our academic counsellor will review your application, verify details, and reach out to discuss the program.</p>
+      </div>
+      <div class="process-step">
+        <div class="ps-num">iii.</div>
+        <h4>Get Admission</h4>
+        <p>On confirmation, complete payment and begin learning live classes alongside your global cohort.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-kicker">Student Stories</div>
+      <h2 class="section-title">Voices From The <em>Cohort</em></h2>
+    </div>
+
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-quote">"</div>
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">The Vedic Numerology course exceeded all my expectations. Lessons were insightful and practical. I've seen positive shifts by aligning with my numbers. Highly recommend for spiritual transformation.</p>
+        <div class="testi-meta">
+          <div class="testi-avatar">DP</div>
+          <div><div class="name">Dr. Priti</div><div class="role">Verified Student</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-quote">"</div>
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">I'm now a certified Numerologist with my own practice. The curriculum was thorough and the mentorship invaluable. This course genuinely changed my life and career trajectory.</p>
+        <div class="testi-meta">
+          <div class="testi-avatar">AV</div>
+          <div><div class="name">Ankit Verma</div><div class="role">Verified Student</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-quote">"</div>
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">Before this course, numbers felt like coincidence. Now I understand how they shape destiny. The practical consultations helped me build client confidence from day one.</p>
+        <div class="testi-meta">
+          <div class="testi-avatar">MI</div>
+          <div><div class="name">Meera Iyer</div><div class="role">Verified Student</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-kicker">FAQs</div>
+      <h2 class="section-title">Common <em>Questions</em></h2>
+    </div>
+
+    <div class="faq-wrap">
+      <div class="faq open">
+        <div class="faq-q"><h4>Who is eligible for this astrology course?</h4><div class="faq-toggle">+</div></div>
+        <div class="faq-a"><p>Anyone interested in astrology can join — there are no strict prerequisites. Students, professionals, homemakers, retirees, or anyone curious about planets, stars, and human life is warmly welcomed.</p></div>
+      </div>
+
+      <div class="faq">
+        <div class="faq-q"><h4>What is the total duration of the course?</h4><div class="faq-toggle">+</div></div>
+        <div class="faq-a"><p>The course runs for 5.5 months total — 2.5 months of basic foundations followed by 3 months of advanced predictive techniques. Classes are scheduled to accommodate working professionals and international time zones.</p></div>
+      </div>
+
+      <div class="faq">
+        <div class="faq-q"><h4>Do I need any special equipment or software?</h4><div class="faq-toggle">+</div></div>
+        <div class="faq-a"><p>No special equipment is required. You'll need a computer or tablet with a stable internet connection for Zoom classes. We'll recommend free chart-calculation software you can install on your device.</p></div>
+      </div>
+
+      <div class="faq">
+        <div class="faq-q"><h4>Can I practice astrology professionally after this course?</h4><div class="faq-toggle">+</div></div>
+        <div class="faq-a"><p>Yes. On successful completion, you receive a globally recognized certificate and can offer professional astrological consultations. We also provide placement and practice-setup guidance.</p></div>
+      </div>
+
+      <div class="faq">
+        <div class="faq-q"><h4>Where will the classes be conducted?</h4><div class="faq-toggle">+</div></div>
+        <div class="faq-a"><p>All classes are conducted live on Zoom. You'll receive class links and reminders via WhatsApp and email. Recorded sessions are also available if you miss any live class.</p></div>
+      </div>
+
+      <div class="faq">
+        <div class="faq-q"><h4>Will I get assignments and practice?</h4><div class="faq-toggle">+</div></div>
+        <div class="faq-a"><p>Yes. Every module includes practical assignments, real chart analysis exercises, and case studies so you build true mastery — not just theoretical knowledge.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="enroll">
+  <div class="container">
+    <div class="cta-wrap">
+      <div class="cta-grid">
+        <div class="cta-left">
+          <div class="eyebrow left">Begin The Journey</div>
+          <h2>Ready to Read <em>The Stars</em>?</h2>
+          <p>Speak to an academic counsellor today. Get personalised course details, schedule information, and help choosing the right path for your goals.</p>
+          <div style="display: flex; gap: 14px; flex-wrap: wrap; margin-top: 28px;">
+            <a href="tel:+917439041439" class="btn btn-ghost">Call +91 74390 41439</a>
+            <a href="https://wa.me/918100668080" class="btn btn-gold">WhatsApp Us →</a>
+          </div>
+        </div>
+        <div class="cta-form">
+          <h3>Get Course Details</h3>
+          <div class="sub">Fill this form to receive the complete brochure.</div>
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" placeholder="Your full name" />
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" placeholder="+91 XXXXX XXXXX" />
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="you@example.com" />
+          </div>
+          <button class="btn btn-gold btn-submit">Download Brochure →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+    <div class="container">
+      <div class="foot-grid">
+        <div class="foot-about">
+          <a href="index.html" class="logo">
+            <div class="logo-mark">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--gold-bright);">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"/>
+              </svg>
+            </div>
+            <div class="logo-text">Academy of<br><span>Vedic Vidya</span></div>
+          </a>
+          <p>India's leading online academy for Vedic &amp; Occult sciences. Powered by SkillEnable EduTech Pvt Ltd. Registered under Ministry of Corporate Affairs, Government of India. Recognized by DPIIT as a Startup India company.</p>
+          <div class="socials">
+            <a href="#" class="soc-btn" aria-label="Instagram">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="16" height="16" rx="4"/><circle cx="10" cy="10" r="4"/><circle cx="14.5" cy="5.5" r="0.8" fill="currentColor"/></svg>
+            </a>
+            <a href="#" class="soc-btn" aria-label="YouTube">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="4" width="18" height="12" rx="3"/><path d="M8 7l5 3-5 3z" fill="currentColor"/></svg>
+            </a>
+            <a href="#" class="soc-btn" aria-label="Facebook">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 10h3l.5-3H12V5.5c0-1 .5-1.5 1.5-1.5H16V1h-3c-2.5 0-4 1.5-4 4v2H6v3h3v8h3v-8z" fill="currentColor"/></svg>
+            </a>
+            <a href="https://wa.me/918100668080" class="soc-btn" aria-label="WhatsApp">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 2a8 8 0 00-7 12l-1 4 4-1a8 8 0 107-15z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="foot-col">
+          <h5>Popular Courses</h5>
+          <ul>
+            <li><a href="course-astrology.html">Vedic Astrology</a></li>
+            <li><a href="course-numerology.html">Vedic Numerology</a></li>
+            <li><a href="course-tarot.html">Tarot Reading</a></li>
+            <li><a href="course-vastu.html">Vastu Shastra</a></li>
+            <li><a href="course-reiki.html">Reiki Healing</a></li>
+            <li><a href="course-kp.html">KP Astrology</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="horoscope.html">Weekly Horoscope</a></li>
+            <li><a href="numerology-calculator.html">Numerology Calculator</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="#">Press Releases</a></li>
+            <li><a href="#">Become an Instructor</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h5>Contact</h5>
+          <ul>
+            <li><a href="tel:+917439041439">+91 74390 41439</a></li>
+            <li><a href="mailto:admin@academyofvedicvidya.com">admin@academyofvedicvidya.com</a></li>
+            <li style="color: #a89d87; font-size: 13.5px; line-height: 1.6;">21 Ballygunge Place,<br>Opposite Experimenter,<br>Ballygunge, Kolkata — 700019<br>West Bengal, India</li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <div>© 2026 Academy of Vedic Vidya · All Rights Reserved</div>
+        <div>Privacy Policy · Terms of Use · Powered by SkillEnable EduTech Pvt Ltd</div>
+      </div>
+    </div>
+  </footer>
+<script>
+// Topic accordion
+  document.querySelectorAll('.topic-head').forEach(head => {
+    head.addEventListener('click', () => {
+      head.parentElement.classList.toggle('open');
+    });
+  });
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-q').forEach(q => {
+    q.addEventListener('click', () => {
+      q.parentElement.classList.toggle('open');
+    });
+  });
+</script>
+</body>
+</html>

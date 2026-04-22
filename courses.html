@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>All Courses — Academy of Vedic Vidya</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  .courses-hero { padding: 80px 0 40px; }
+
+  /* Category filter */
+  .filter-section { padding: 20px 0 40px; }
+  .filter-bar {
+    display: flex; gap: 8px; flex-wrap: wrap;
+    padding: 16px 20px;
+    background: rgba(5,3,16,0.6);
+    border: 1px solid var(--border-subtle);
+    border-radius: 2px;
+  }
+  .filter-chip {
+    padding: 10px 18px;
+    background: transparent;
+    border: 1px solid var(--border-subtle);
+    color: #c4bba8;
+    font-family: var(--sans); font-size: 12px;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    cursor: pointer; transition: all 0.3s;
+    border-radius: 2px;
+  }
+  .filter-chip:hover { border-color: var(--gold); color: var(--gold-bright); }
+  .filter-chip.active {
+    background: var(--gold); color: #1a0f00;
+    border-color: var(--gold); font-weight: 600;
+  }
+
+  /* Course grid */
+  .all-courses { padding: 20px 0 80px; }
+  .courses-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+  }
+  .course-card {
+    background: linear-gradient(165deg, var(--bg-card-elevated), var(--bg-card));
+    border: 1px solid var(--border-subtle);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: all 0.4s;
+    position: relative;
+    cursor: pointer;
+    display: flex; flex-direction: column;
+  }
+  .course-card::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(165deg, transparent, rgba(212,162,76,0.08));
+    opacity: 0; transition: opacity 0.4s; pointer-events: none;
+  }
+  .course-card:hover {
+    border-color: var(--gold); transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(212,162,76,0.12);
+  }
+  .course-card:hover::before { opacity: 1; }
+
+  .course-visual {
+    aspect-ratio: 1.5 / 1;
+    background: radial-gradient(circle at center, rgba(212,162,76,0.2), rgba(10,6,24,0.9));
+    display: grid; place-items: center; position: relative;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .course-tag {
+    position: absolute; top: 16px; left: 16px;
+    padding: 5px 12px;
+    background: rgba(10,6,24,0.8);
+    border: 1px solid var(--gold);
+    color: var(--gold-bright);
+    font-size: 10px; letter-spacing: 1.5px;
+    text-transform: uppercase; border-radius: 2px;
+    backdrop-filter: blur(4px);
+  }
+  .course-tag.bestseller { background: var(--gold); color: #1a0f00; }
+  .course-glyph {
+    width: 80px; height: 80px;
+    color: var(--gold-bright);
+  }
+  .course-glyph svg { width: 100%; height: 100%; }
+
+  .course-body {
+    padding: 28px; flex: 1; display: flex; flex-direction: column;
+  }
+  .course-title {
+    font-family: var(--serif); font-size: 22px; font-weight: 500;
+    color: #faf5ea; margin-bottom: 10px; letter-spacing: -0.3px;
+  }
+  .course-desc {
+    font-size: 13.5px; color: #a89d87;
+    line-height: 1.65; margin-bottom: 24px; flex: 1;
+  }
+  .course-meta {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 18px; border-top: 1px solid var(--border-subtle);
+    font-size: 11.5px; color: var(--gold);
+    letter-spacing: 1px; text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .course-link {
+    color: var(--gold-bright); text-decoration: none;
+    font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: gap 0.3s;
+  }
+  .course-card:hover .course-link { gap: 14px; }
+
+  /* Special programs section */
+  .special-section { padding: 80px 0 100px; }
+  .special-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 28px;
+  }
+  .special-card {
+    background: linear-gradient(145deg, #14102a, #0a0618);
+    border: 1px solid var(--gold);
+    padding: 48px; border-radius: 4px;
+    position: relative; overflow: hidden;
+  }
+  .special-card::before {
+    content: ''; position: absolute; top: -100px; right: -100px;
+    width: 300px; height: 300px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(212,162,76,0.15), transparent 70%);
+  }
+  .special-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    background: rgba(212,162,76,0.15);
+    border: 1px solid var(--gold);
+    color: var(--gold-bright);
+    font-size: 10px; letter-spacing: 2.5px;
+    text-transform: uppercase; border-radius: 2px;
+    margin-bottom: 20px; position: relative;
+  }
+  .special-card h3 {
+    font-family: var(--serif); font-size: 28px;
+    color: #faf5ea; font-weight: 500;
+    margin-bottom: 16px; letter-spacing: -0.3px;
+    line-height: 1.15; position: relative;
+  }
+  .special-card h3 em { font-style: italic; color: var(--gold-bright); }
+  .special-card p {
+    font-size: 15px; color: #c4bba8;
+    line-height: 1.7; margin-bottom: 28px; position: relative;
+  }
+  .special-features {
+    list-style: none; margin-bottom: 32px; position: relative;
+  }
+  .special-features li {
+    padding: 10px 0; display: flex; align-items: center; gap: 10px;
+    font-size: 14px; color: #d8cfbd;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .special-features li:last-child { border-bottom: none; }
+  .special-features .check {
+    width: 18px; height: 18px; flex-shrink: 0;
+    border: 1px solid var(--gold); border-radius: 50%;
+    display: grid; place-items: center;
+    color: var(--gold-bright); font-size: 10px;
+  }
+
+  @media (max-width: 1024px) {
+    .courses-grid { grid-template-columns: repeat(2, 1fr); }
+    .special-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .courses-grid { grid-template-columns: 1fr; }
+    .special-card { padding: 32px 24px; }
+  }
+</style>
+</head>
+<body data-active="courses">
+<div class="starfield"></div>
+<header>
+    <div class="container nav">
+      <a href="index.html" class="logo">
+        <div class="logo-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--gold-bright);">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"/>
+          </svg>
+        </div>
+        <div class="logo-text">Academy of<br><span>Vedic Vidya</span></div>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="courses.html" class="active">Courses</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="horoscope.html">Tools</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-cta">
+        <a href="tel:+917439041439" class="btn btn-ghost">Call Now</a>
+        <a href="contact.html" class="btn btn-gold">Enroll Now →</a>
+      </div>
+    </div>
+  </header>
+
+<section class="courses-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a><span>·</span>Courses</div>
+    <h1 class="page-title">All <em>Courses</em></h1>
+    <p class="page-intro">18 professional programs in Vedic & Occult sciences — each one live-taught, certification-backed, and designed for beginners through advanced practitioners.</p>
+  </div>
+</section>
+
+<!-- FILTER -->
+<section class="filter-section">
+  <div class="container">
+    <div class="filter-bar">
+      <button class="filter-chip active" data-cat="all">All Courses</button>
+      <button class="filter-chip" data-cat="astrology">Astrology</button>
+      <button class="filter-chip" data-cat="numerology">Numerology</button>
+      <button class="filter-chip" data-cat="healing">Healing</button>
+      <button class="filter-chip" data-cat="divination">Divination</button>
+      <button class="filter-chip" data-cat="vastu">Vastu & Space</button>
+      <button class="filter-chip" data-cat="mind">Mind Sciences</button>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES GRID -->
+<section class="all-courses">
+  <div class="container">
+    <div class="courses-grid" id="coursesGrid">
+
+      <!-- Vedic Astrology -->
+      <a href="course-astrology.html" class="course-card" data-cat="astrology">
+        <div class="course-visual">
+          <span class="course-tag bestseller">★ Bestseller</span>
+          <div class="course-glyph">
+            <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.2">
+              <circle cx="40" cy="40" r="30"/><circle cx="40" cy="40" r="20"/>
+              <circle cx="40" cy="40" r="8" fill="currentColor" opacity="0.3"/>
+              <line x1="40" y1="10" x2="40" y2="20"/><line x1="40" y1="60" x2="40" y2="70"/>
+              <line x1="10" y1="40" x2="20" y2="40"/><line x1="60" y1="40" x2="70" y2="40"/>
+              <line x1="19" y1="19" x2="26" y2="26"/><line x1="54" y1="54" x2="61" y2="61"/>
+              <line x1="61" y1="19" x2="54" y2="26"/><line x1="26" y1="54" x2="19" y2="61"/>
+            </svg>
+          </div>
+        </div>
+        <div class="course-body">
+          <div class="course-title">Vedic Astrology</div>
+          <p class="course-desc">Master birth chart reading, planetary transits, predictions & remedies. Basic + Advanced modules spanning 5.5 months.</p>
+          <div class="course-meta"><span>5.5 Months</span><span>All Levels</span></div>
+          <span class="course-link">View Course →</span>
+        </div>
+      </a>
+
+      <!-- KP Astrology -->
+      <a href="course-kp.html" class="course-card" data-cat="astrology">
+        <div class="course-visual">
+          <div class="course-glyph">
+            <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.2">
+              <rect x="16" y="16" width="48" height="48"/>
+              <line x1="16" y1="16" x2="64" y2="64"/><line x1="64" y1="16" x2="16" y2="64"/>
+              <line x1="40" y1="16" x2="40" y2="64"/><line x1="16" y1="40" x2="64" y2="40"/>
+              <circle cx="40" cy="40" r="4" fill="currentColor" opacity="0.4"/>
+            </svg>
+          </div>
+        </div>
+        <div class="course-body">
+          <div class="course-title">KP Astrology</div>
+          <p class="course-desc">Krishnamurti Paddhati — the precise sub-lord theory system for accurate predictive astrology. Perfect for those beyond basics.</p>
+          <div class="course-meta"><span>3 Months</span><span>Advanced</span></div>
+          <span class="course-link">View Course →</span>
+        </div>
+      </a>
+
+      <!-- Lal Kitab -->
+      <a href="#" class="course-card" data-cat="astrology">
+        <div class="course-visual">
+          <div class="course-glyph">
+            <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.2">
+              <rect x="20" y="14" width="40" height="52" rx="2"/>
+              <line x1="28" y1="24" x2="52" y2="24"/>
+              <line x1="28" y1="32" x2="52" y2="32"/>
+              <line x1="28" y1="40" x2="44" y2="40"/>
+              <circle cx="40" cy="54" r="5"/>
+            </svg>
+          </div>
+        </div>
+        <div class="course-body">
+          <div class="course-title">Lal Kitab</div>
+          <p class="course-desc">The red book of karmic astrology — learn practical remedies drawn from this unique Urdu-Punjabi tradition.</p>
+          <div class="course-meta"><span>3 Months</span><span>Intermediate</span></div>
+          <span class="course-link">View Course →</span>
+        </div>
+      </a>
+
+      <!-- Nakshatra -->
+      <a href="#" class="course-card" data-cat="astrology">
+        <div class="course-visual">
+          <div class="course-glyph">
+            <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.2">
+              <circle cx="40" cy="40" r="30"/>
+              <g fill="currentColor">
+                <circle cx="40" cy="10" r="1.5"/>
+                <circle cx="62" cy="21" r="1.5"/>
+                <circle cx="70" cy="40" r="1.5"/>
+                <circle cx="62" cy="59" r="1.5"/>
+                <circle cx="40" cy="70" r="1.5"/>
+                <circle cx="18" cy="59" r="1.5"/>
+                <circle cx="10" cy="40" r="1.5"/>
+                <circle cx="18" cy="21" r="1.5"/>
+              </g>
+              <circle cx="40" cy="40" r="6" fill="currentColor" opacity="0.3"/>
+            </svg>
+          </div>
+        </div>
+        <div class="course-body">
+          <div class="course-title">Nakshatra Astrology</div>
+          <p class="course-desc">Study the 27 lunar mansions — the deepest layer of Vedic astrology. Essential for advanced chart analysis.</p>
+          <div class="course-meta"><span>2.5 Months</span><span>Advanced</span></div>
+          <span class="course-link">View Course →</span>
+        </div>
+      </a>
+
+      <!-- Vedic Numerology -->
+      <a href="course-numerology.html" class="course-card" data-cat="numerology">
+        <div class="course-visual">
+          <span class="course-tag bestseller">★ Bestseller</span>
+          <div class="course-glyph">
+            <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.2">
+              <circle cx="40" cy="40" r="30"/>
+              <text x="40" y="34" text-anchor="middle" font-family="Fraunces, serif" font-size="16" fill="currentColor">3 7</text>
+              <text x="40" y="54" text-anchor="middle" font-family="Fraunces, serif" font-size="16" fill="currentColor">2 9</text>
+              <circle cx="40" cy="40" r="38" stroke-dasharray="3 3"/>
+            </svg>
+          </div>
+        </div>
+        <div class="course-body">
+          <div class="course-title">Vedic Numerology</div>
+          <p class="course-desc">Decode the mystical science of numbers — reveal personality, destiny, career and life patterns through ancient calculation.</p>
+          <div class="course-meta"><span>3 Months</span><span>All Levels</span></div>
+          <span class="course-link">View Course →</span>
+        </div>
+      </a>
+
+      <!-- Lo Shu Numerology -->
+      <a href="#" class="course-card" data-cat="numerology">
+        <div class="course-visual">
+          <div class="course-glyph">
+            <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.2">
+              <rect x="14" y="14" width="52" height="52"/>
+              <line x1="31" y1="14" x2="31" y2="66"/>
+              <line x1="48" y1="14" x2="48" y2="66"/>
+              <line x1="14" y1="31" x2="66" y2="31"/>
+              <line x1="14" y1="48" x2="66" y2="48"/>
+              <text x="22" y="27" font-family="Fraunces" font-size="9" fill="currentColor" opacity="0.7">4</text>
+              <text x="39" y="27" font-family="Fraunces" font-size="9" fill="currentColor" opacity="0.7">9</text>
+              <text x="56" y="27" font-family="Fraunces" font-size="9" fill="currentColor" opacity="0.7">2</text>
+              <text x="22" y="44" font-family="Fraunces" font-size="9" fill="currentColor" opacity="0.7">3</text>
+              <text x="39" y="44" font-family="Fraunces" font-size="9" fill="currentColor" opacity="0.7">5</text>
+              <text x="56" y="44" font-family="Fraunces" font-size="9" fill="currentColor" opacity="0.7">7</text>
+              <text x="22" y="61" font-family="Fraunces" font-size="9" fill="currentColor" opacity="0.7">8</text>
+              <text x="39" y="61" font-family="Fraunces" font-size="9" fill="currentColor" opacity="0.7">1</text>
+              <text x="56" y="61" font-family="Fraunces" font-size="9" fill="currentColor" opacity="0.7">6</text>
+            </svg>
+          </div>
+        </div>
+        <div class="course-body">
+          <div class="course-title">Lo Shu Numerology</div>
+          <p class="course-desc">Ancient Chinese numerology grid — learn to read the Lo Shu square to identify strengths, gaps and remedies.</p>
+          <div class="course-meta"><span>2 Months</span><span>Beginner</span></div>
+          <span class="course-link">View Course →</span>
+        </div>
+      </a>
+
+      <!-- Vastu Shastra -->
+      <a href="course-vastu.html" class="course-card" data-cat="vastu">
+        <div class="course-visual">
+          <span class="course-tag bestseller">★ Bestseller</span>
+          <div class="course-glyph">
+            <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.2">
+              <rect x="16" y="24" width="48" height="36"/>
+              <path d="M16 24L40 10L64 24"/>
+              <rect x="34" y="42" width="12" height="18"/>
+              <line x1="16" y1="60" x2="64" y2="60"/>
+              <circle cx="40" cy="36" r="3" fill="currentColor" opacity="0.4"/>
+            </svg>
+          </div>
+        </div>
+        <div class="course-body">
+          <div class="course-title">Vastu Shastra</div>
+          <p class="course-desc">Ancient Indian architectural science — harmonize living & work spaces for well-being and prosperity.</p>
+          <div class="course-meta"><span>3 Months</span><span>All Levels</span></div>
+          <span class="course-link">View Course →</span>
+        </div>
+      </a>
+
+      <!-- Tarot -->
+      <a href="course-tarot.html" class="course-card" data-cat="divination">
+        <div class="course-visual">
+          <span class="course-tag bestseller">★ Bestseller</span>
+          <div class="course-glyph">
+            <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.2">
+              <rect x="20" y="14" width="26" height="40" rx="2" transform="rotate(-8 33 34)"/>
+              <rect x="34" y="18" width="26" height="40" rx="2" transform="rotate(8 47 38)"/>
+              <path d="M40 30l4 8h-8l4-8z" transform="rotate(8 40 34)"/>
+            </svg>
+          </div>
+        </div>
+        <div class="course-body">
+          <div class="course-title">Tarot Card Reading</div>
+          <p class="course-desc">Master intuitive readings, card meanings & interpretations for personal growth and professional practice.</p>
+          <div class="course-meta"><span>3 Months</span><span>All Levels</span></div>
+          <span class="course-link">View Course →</span>
+        </div>
+      </a>
+
+      <!-- Akashic Records -->
+      <a href="#" class="course-card" data-cat="divination">
+        <div class="course-visual">
+          <div class="course-glyph">
+            <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.2">
+              <rect x="22" y="18" width="36" height="44" rx="2"/>
+              <line x1="28" y1="28" x2="52" y2="28"/>
+              <line x1="28" y1="36" x2="52" y2="36"/>
+              <line x1="28" y1="44" x2="44" y2="44"/>
+              <circle cx="40" cy="10" r="3" fill="currentColor" opacity="0.5"/>
+              <path d="M40 13v5" stroke-dasharray="1 2"/>
+            </svg>
+          </div>
+        </div>
+        <div class="course-body">
+          <div class="course-title">Akashic Records</div>
+          <p class="course-desc">Access the cosmic library of the soul — guide clients through past lives, karma, and purpose.</p>
+          <div class="course-meta"><span>2.5 Months</span><span>Intermediate</span></div>
+          <span class="course-link">View Course →</span>
+        </div>
+      </a>
+
+      <!-- Face Reading -->
+      <a href="#" class="course-card" data-cat="divination">
+        <div class="course-visual">
+          <div class="course-glyph">
+            <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.2">
+              <circle cx="40" cy="40" r="24"/>
+              <circle cx="32" cy="36" r="2" fill="currentColor"/>
+              <circle cx="48" cy="36" r="2" fill="currentColor"/>
+              <path d="M32 48q8 6 16 0"/>
+              <path d="M40 36v8"/>
+            </svg>
+          </div>
+        </div>
+        <div class="course-body">
+          <div class="course-title">Face Reading</div>
+          <p class="course-desc">Read personality and destiny through facial features — a traditional Chinese and Indian diagnostic art.</p>
+          <div class="course-meta"><span>2 Months</span><span>Beginner</span></div>
+          <span class="course-link">View Course →</span>
+        </div>
+      </a>
+
+      <!-- Palmistry -->
+      <a href="#" class="course-card" data-cat="divination">
+        <div class="course-visual">
+          <div class="course-glyph">
+            <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.2">
+              <path d="M30 62V38c0-2 2-4 4-4s4 2 4 4v-8c0-2 2-4 4-4s4 2 4 4v4c0-2 2-4 4-4s4 2 4 4v18c0 6-4 14-12 14h-8c-4 0-8-3-8-8z"/>
+              <path d="M34 48q4 2 8 0M36 54q4 2 8 0" opacity="0.5"/>
+            </svg>
+          </div>
+        </div>
+        <div class="course-body">
+          <div class="course-title">Palmistry</div>
+          <p class="course-desc">Read the lines of destiny — analyze character, future, and life events through the ancient study of hands.</p>
+          <div class="course-meta"><span>2.5 Months</span><span>All Levels</span></div>
+          <span class="course-link">View Course →</span>
+        </div>
+      </a>
+
+      <!-- Graphology -->
+      <a href="#" class="course-card" data-cat="divination">
+        <div class="course-visual">
+          <div class="course-glyph">
+            <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.2">
+              <path d="M20 56q10-10 20-6t20-14"/>
+              <path d="M16 60l6 2M56 36l4 2" opacity="0.5"/>
+              <path d="M12 62l4 4 40-40-4-4z"/>
+            </svg>
+          </div>
+        </div>
+        <div class="course-body">
+          <div class="course-title">Graphology</div>
+          <p class="course-desc">Decode personality through handwriting analysis — a modern science rooted in ancient observation.</p>
+          <div class="course-meta"><span>2 Months</span><span>Beginner</span></div>
+          <span class="course-link">View Course →</span>
+        </div>
+      </a>
+
+      <!-- Reiki -->
+      <a href="course-reiki.html" class="course-card" data-cat="healing">
+        <div class="course-visual">
+          <span class="course-tag bestseller">★ Bestseller</span>
+          <div class="course-glyph">
+            <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.2">
+              <circle cx="40" cy="40" r="12"/>
+              <path d="M40 20v6M40 54v6M20 40h6M54 40h6"/>
+              <path d="M40 14q-12 6 -12 20t12 20M40 14q12 6 12 20t-12 20" opacity="0.5"/>
+              <circle cx="40" cy="40" r="3" fill="currentColor"/>
+            </svg>
+          </div>
+        </div>
+        <div class="course-body">
+          <div class="course-title">Reiki Healing</div>
+          <p class="course-desc">Channel universal life force energy for relaxation, balance, and holistic well-being. Levels I, II & Master.</p>
+          <div class="course-meta"><span>3 Months</span><span>All Levels</span></div>
+          <span class="course-link">View Course →</span>
+        </div>
+      </a>
+
+      <!-- Crystal Healing -->
+      <a href="#" class="course-card" data-cat="healing">
+        <div class="course-visual">
+          <div class="course-glyph">
+            <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.2">
+              <path d="M40 12l20 16-20 40-20-40z"/>
+              <path d="M20 28h40M40 12v56" opacity="0.5"/>
+            </svg>
+          </div>
+        </div>
+        <div class="course-body">
+          <div class="course-title">Crystal Healing</div>
+          <p class="course-desc">Learn the properties, cleansing and application of crystals for energy balancing and chakra work.</p>
+          <div class="course-meta"><span>2.5 Months</span><span>Beginner</span></div>
+          <span class="course-link">View Course →</span>
+        </div>
+      </a>
+
+      <!-- Chakra Healing -->
+      <a href="#" class="course-card" data-cat="healing">
+        <div class="course-visual">
+          <div class="course-glyph">
+            <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.2">
+              <circle cx="40" cy="14" r="4"/>
+              <circle cx="40" cy="24" r="4"/>
+              <circle cx="40" cy="34" r="4"/>
+              <circle cx="40" cy="44" r="4"/>
+              <circle cx="40" cy="54" r="4"/>
+              <circle cx="40" cy="64" r="4"/>
+              <line x1="40" y1="18" x2="40" y2="20" opacity="0.5"/>
+              <line x1="40" y1="28" x2="40" y2="30" opacity="0.5"/>
+              <line x1="40" y1="38" x2="40" y2="40" opacity="0.5"/>
+            </svg>
+          </div>
+        </div>
+        <div class="course-body">
+          <div class="course-title">Chakra Healing</div>
+          <p class="course-desc">Master the seven chakras — diagnosis, balancing techniques and energy healing for self and clients.</p>
+          <div class="course-meta"><span>2.5 Months</span><span>Beginner</span></div>
+          <span class="course-link">View Course →</span>
+        </div>
+      </a>
+
+      <!-- Acupressure -->
+      <a href="#" class="course-card" data-cat="healing">
+        <div class="course-visual">
+          <div class="course-glyph">
+            <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.2">
+              <path d="M40 14c-8 0-14 6-14 14v16c0 8 6 14 14 14s14-6 14-14V28c0-8-6-14-14-14z"/>
+              <circle cx="40" cy="26" r="2" fill="currentColor"/>
+              <circle cx="34" cy="36" r="2" fill="currentColor"/>
+              <circle cx="46" cy="36" r="2" fill="currentColor"/>
+              <circle cx="40" cy="46" r="2" fill="currentColor"/>
+            </svg>
+          </div>
+        </div>
+        <div class="course-body">
+          <div class="course-title">Acupressure</div>
+          <p class="course-desc">Ancient pressure point therapy — learn to diagnose and treat common ailments using meridian points.</p>
+          <div class="course-meta"><span>2 Months</span><span>Beginner</span></div>
+          <span class="course-link">View Course →</span>
+        </div>
+      </a>
+
+      <!-- Law of Attraction -->
+      <a href="#" class="course-card" data-cat="mind">
+        <div class="course-visual">
+          <div class="course-glyph">
+            <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.2">
+              <circle cx="40" cy="40" r="20"/>
+              <circle cx="40" cy="40" r="30" stroke-dasharray="4 4"/>
+              <path d="M40 20v40M20 40h40" opacity="0.5"/>
+              <circle cx="40" cy="40" r="4" fill="currentColor"/>
+            </svg>
+          </div>
+        </div>
+        <div class="course-body">
+          <div class="course-title">Law of Attraction</div>
+          <p class="course-desc">Master manifestation and vibrational alignment — ancient wisdom meets modern mind science.</p>
+          <div class="course-meta"><span>2 Months</span><span>Beginner</span></div>
+          <span class="course-link">View Course →</span>
+        </div>
+      </a>
+
+      <!-- EFT -->
+      <a href="#" class="course-card" data-cat="mind">
+        <div class="course-visual">
+          <div class="course-glyph">
+            <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.2">
+              <path d="M40 14c-6 0-10 4-10 10s4 10 10 10-4 10-4 16 4 12 10 12"/>
+              <circle cx="40" cy="14" r="2" fill="currentColor"/>
+              <circle cx="40" cy="34" r="2" fill="currentColor"/>
+              <circle cx="46" cy="62" r="2" fill="currentColor"/>
+            </svg>
+          </div>
+        </div>
+        <div class="course-body">
+          <div class="course-title">Emotional Freedom Techniques</div>
+          <p class="course-desc">EFT tapping therapy — release emotional blocks through meridian point tapping and affirmation.</p>
+          <div class="course-meta"><span>2 Months</span><span>Beginner</span></div>
+          <span class="course-link">View Course →</span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- SPECIAL PROGRAMS -->
+<section class="special-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-kicker">Advanced Programs</div>
+      <h2 class="section-title">For Serious <em>Practitioners</em></h2>
+      <p class="section-sub">Deep immersion programs for those ready to practice Vedic sciences professionally and build a lasting consultancy.</p>
+    </div>
+
+    <div class="special-grid">
+      <div class="special-card">
+        <span class="special-badge">Signature Program</span>
+        <h3>Vedic Mastery <em>Retainer</em></h3>
+        <p>A deeply structured journey that brings together ancient Vedic wisdom, personal embodiment, and modern consultation frameworks into one integrated path.</p>
+        <ul class="special-features">
+          <li><span class="check">✓</span>Personalized mentorship from senior practitioners</li>
+          <li><span class="check">✓</span>Integration of multiple Vedic disciplines</li>
+          <li><span class="check">✓</span>Live practice sessions with real client cases</li>
+          <li><span class="check">✓</span>Lifetime access to community and resources</li>
+        </ul>
+        <a href="#" class="btn btn-gold">Learn More →</a>
+      </div>
+
+      <div class="special-card">
+        <span class="special-badge">6-Month Intensive</span>
+        <h3>Practitioner <em>Residency</em></h3>
+        <p>A 6-month intensive applied training program to bridge the biggest gap in Vedic education — the gap between learning concepts and practicing confidently.</p>
+        <ul class="special-features">
+          <li><span class="check">✓</span>Bridge the learn-to-practice gap</li>
+          <li><span class="check">✓</span>Real consultation case work</li>
+          <li><span class="check">✓</span>Business & ethics of practice</li>
+          <li><span class="check">✓</span>Build client-ready confidence</li>
+        </ul>
+        <a href="#" class="btn btn-gold">Learn More →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+    <div class="container">
+      <div class="foot-grid">
+        <div class="foot-about">
+          <a href="index.html" class="logo">
+            <div class="logo-mark">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--gold-bright);">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"/>
+              </svg>
+            </div>
+            <div class="logo-text">Academy of<br><span>Vedic Vidya</span></div>
+          </a>
+          <p>India's leading online academy for Vedic &amp; Occult sciences. Powered by SkillEnable EduTech Pvt Ltd. Registered under Ministry of Corporate Affairs, Government of India. Recognized by DPIIT as a Startup India company.</p>
+          <div class="socials">
+            <a href="#" class="soc-btn" aria-label="Instagram">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="16" height="16" rx="4"/><circle cx="10" cy="10" r="4"/><circle cx="14.5" cy="5.5" r="0.8" fill="currentColor"/></svg>
+            </a>
+            <a href="#" class="soc-btn" aria-label="YouTube">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="4" width="18" height="12" rx="3"/><path d="M8 7l5 3-5 3z" fill="currentColor"/></svg>
+            </a>
+            <a href="#" class="soc-btn" aria-label="Facebook">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 10h3l.5-3H12V5.5c0-1 .5-1.5 1.5-1.5H16V1h-3c-2.5 0-4 1.5-4 4v2H6v3h3v8h3v-8z" fill="currentColor"/></svg>
+            </a>
+            <a href="https://wa.me/918100668080" class="soc-btn" aria-label="WhatsApp">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 2a8 8 0 00-7 12l-1 4 4-1a8 8 0 107-15z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="foot-col">
+          <h5>Popular Courses</h5>
+          <ul>
+            <li><a href="course-astrology.html">Vedic Astrology</a></li>
+            <li><a href="course-numerology.html">Vedic Numerology</a></li>
+            <li><a href="course-tarot.html">Tarot Reading</a></li>
+            <li><a href="course-vastu.html">Vastu Shastra</a></li>
+            <li><a href="course-reiki.html">Reiki Healing</a></li>
+            <li><a href="course-kp.html">KP Astrology</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="horoscope.html">Weekly Horoscope</a></li>
+            <li><a href="numerology-calculator.html">Numerology Calculator</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="#">Press Releases</a></li>
+            <li><a href="#">Become an Instructor</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h5>Contact</h5>
+          <ul>
+            <li><a href="tel:+917439041439">+91 74390 41439</a></li>
+            <li><a href="mailto:admin@academyofvedicvidya.com">admin@academyofvedicvidya.com</a></li>
+            <li style="color: #a89d87; font-size: 13.5px; line-height: 1.6;">21 Ballygunge Place,<br>Opposite Experimenter,<br>Ballygunge, Kolkata — 700019<br>West Bengal, India</li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <div>© 2026 Academy of Vedic Vidya · All Rights Reserved</div>
+        <div>Privacy Policy · Terms of Use · Powered by SkillEnable EduTech Pvt Ltd</div>
+      </div>
+    </div>
+  </footer>
+<script>
+  // Filter functionality
+  const chips = document.querySelectorAll('.filter-chip');
+  const cards = document.querySelectorAll('#coursesGrid .course-card');
+  chips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      chips.forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      const cat = chip.dataset.cat;
+      cards.forEach(card => {
+        if (cat === 'all' || card.dataset.cat === cat) {
+          card.style.display = '';
+          setTimeout(() => { card.style.opacity = '1'; card.style.transform = 'translateY(0)'; }, 10);
+        } else {
+          card.style.opacity = '0';
+          card.style.transform = 'translateY(10px)';
+          setTimeout(() => card.style.display = 'none', 300);
+        }
+      });
+    });
+  });
+  cards.forEach(c => c.style.transition = 'opacity 0.3s, transform 0.3s');
+</script>
+</body>
+</html>

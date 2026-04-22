@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Blog — Academy of Vedic Vidya</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  .blog-hero { padding: 80px 0 50px; }
+
+  /* Featured post */
+  .featured-section { padding: 20px 0 60px; }
+  .featured-post {
+    display: grid; grid-template-columns: 1.2fr 1fr;
+    gap: 60px; align-items: center;
+    background: linear-gradient(145deg, #14102a, #0a0618);
+    border: 1px solid var(--border-gold); border-radius: 4px;
+    padding: 20px; padding-right: 50px;
+    overflow: hidden;
+  }
+  .featured-img {
+    aspect-ratio: 4/3;
+    background: radial-gradient(circle at center, rgba(212,162,76,0.3), rgba(10,6,24,0.9));
+    border-radius: 2px;
+    display: grid; place-items: center;
+    position: relative; overflow: hidden;
+  }
+  .featured-img::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.05), transparent);
+  }
+  .featured-img-glyph {
+    width: 120px; height: 120px; color: var(--gold-bright);
+    animation: float 6s ease-in-out infinite;
+  }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+  .featured-tag {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 18px;
+  }
+  .featured-tag::before { content: ''; width: 30px; height: 1px; background: var(--gold); }
+  .featured-post h2 {
+    font-family: var(--serif); font-size: clamp(28px, 3vw, 38px);
+    color: #faf5ea; line-height: 1.15; font-weight: 500;
+    margin-bottom: 16px; letter-spacing: -0.5px;
+  }
+  .featured-post h2 em { font-style: italic; color: var(--gold-bright); }
+  .featured-post p {
+    font-size: 15.5px; color: #c4bba8;
+    line-height: 1.7; margin-bottom: 24px;
+  }
+  .post-meta {
+    display: flex; gap: 20px; align-items: center;
+    font-size: 12px; color: #a89d87; letter-spacing: 1px;
+    text-transform: uppercase; margin-bottom: 28px;
+  }
+  .post-meta .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--gold); }
+
+  /* Category filter */
+  .filter-section { padding: 30px 0 30px; border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); }
+  .cat-filters {
+    display: flex; gap: 8px; flex-wrap: wrap;
+  }
+  .cat-chip {
+    padding: 10px 18px; background: transparent;
+    border: 1px solid var(--border-subtle);
+    color: #c4bba8;
+    font-family: var(--sans); font-size: 12px;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    cursor: pointer; transition: all 0.3s;
+    border-radius: 2px;
+  }
+  .cat-chip:hover { border-color: var(--gold); color: var(--gold-bright); }
+  .cat-chip.active {
+    background: var(--gold); color: #1a0f00;
+    border-color: var(--gold); font-weight: 600;
+  }
+
+  /* Blog grid */
+  .blog-grid-section { padding: 60px 0 80px; }
+  .blog-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px;
+  }
+  .blog-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 4px; overflow: hidden;
+    text-decoration: none; color: inherit;
+    transition: all 0.4s;
+    display: flex; flex-direction: column;
+  }
+  .blog-card:hover {
+    border-color: var(--gold); transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(212,162,76,0.12);
+  }
+  .blog-img {
+    aspect-ratio: 16/10;
+    background: radial-gradient(circle, rgba(212,162,76,0.15), rgba(10,6,24,0.9));
+    display: grid; place-items: center;
+    position: relative; overflow: hidden;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .blog-img svg { width: 70px; height: 70px; color: var(--gold-bright); }
+  .blog-cat-badge {
+    position: absolute; top: 16px; left: 16px;
+    padding: 5px 12px;
+    background: rgba(10,6,24,0.8);
+    border: 1px solid var(--gold);
+    color: var(--gold-bright);
+    font-size: 10px; letter-spacing: 1.5px;
+    text-transform: uppercase; border-radius: 2px;
+    backdrop-filter: blur(4px);
+  }
+  .blog-body {
+    padding: 28px; flex: 1;
+    display: flex; flex-direction: column;
+  }
+  .blog-date {
+    font-size: 11px; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 10px;
+  }
+  .blog-card h3 {
+    font-family: var(--serif); font-size: 20px;
+    color: #faf5ea; font-weight: 500;
+    line-height: 1.3; margin-bottom: 12px;
+    letter-spacing: -0.3px;
+  }
+  .blog-card p {
+    font-size: 13.5px; color: #a89d87;
+    line-height: 1.65; flex: 1; margin-bottom: 20px;
+  }
+  .blog-read {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold-bright);
+    padding-top: 18px; border-top: 1px solid var(--border-subtle);
+    transition: gap 0.3s;
+  }
+  .blog-card:hover .blog-read { gap: 12px; }
+
+  /* Pagination */
+  .pagination {
+    display: flex; justify-content: center; align-items: center;
+    gap: 6px; margin-top: 60px;
+  }
+  .pg-btn {
+    width: 42px; height: 42px;
+    border: 1px solid var(--border-subtle);
+    background: transparent; color: #c4bba8;
+    cursor: pointer; transition: all 0.3s;
+    border-radius: 2px;
+    font-family: var(--serif); font-size: 15px;
+  }
+  .pg-btn:hover { border-color: var(--gold); color: var(--gold-bright); }
+  .pg-btn.active { background: var(--gold); color: #1a0f00; font-weight: 600; border-color: var(--gold); }
+
+  /* Newsletter */
+  .newsletter-section { padding: 80px 0 100px; }
+  .newsletter-box {
+    background: linear-gradient(145deg, #14102a, #0a0618);
+    border: 1px solid var(--border-gold); border-radius: 4px;
+    padding: 64px 48px; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .newsletter-box::before {
+    content: ''; position: absolute; top: -100px; left: 50%; transform: translateX(-50%);
+    width: 400px; height: 400px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(212,162,76,0.1), transparent 70%);
+  }
+  .newsletter-box h2 {
+    font-family: var(--serif); font-size: clamp(28px, 3vw, 38px);
+    color: #faf5ea; font-weight: 400;
+    margin-bottom: 14px; letter-spacing: -0.5px;
+    position: relative;
+  }
+  .newsletter-box h2 em { font-style: italic; color: var(--gold-bright); }
+  .newsletter-box p {
+    font-size: 15px; color: #c4bba8;
+    max-width: 520px; margin: 0 auto 32px;
+    line-height: 1.7; position: relative;
+  }
+  .newsletter-form {
+    max-width: 460px; margin: 0 auto;
+    display: flex; gap: 8px; position: relative;
+  }
+  .newsletter-form input {
+    flex: 1; padding: 16px 20px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border-subtle);
+    color: #e8e0d0; border-radius: 2px;
+    font-family: var(--sans); font-size: 14px;
+  }
+  .newsletter-form input:focus { outline: none; border-color: var(--gold); }
+
+  @media (max-width: 1024px) {
+    .featured-post { grid-template-columns: 1fr; padding-right: 20px; gap: 20px; }
+    .blog-grid { grid-template-columns: repeat(2, 1fr); }
+    .newsletter-box { padding: 48px 28px; }
+  }
+  @media (max-width: 640px) {
+    .blog-grid { grid-template-columns: 1fr; }
+    .newsletter-form { flex-direction: column; }
+  }
+</style>
+</head>
+<body data-active="blog">
+<div class="starfield"></div>
+<header>
+    <div class="container nav">
+      <a href="index.html" class="logo">
+        <div class="logo-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--gold-bright);">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"/>
+          </svg>
+        </div>
+        <div class="logo-text">Academy of<br><span>Vedic Vidya</span></div>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="blog.html" class="active">Blog</a></li>
+          <li><a href="horoscope.html">Tools</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-cta">
+        <a href="tel:+917439041439" class="btn btn-ghost">Call Now</a>
+        <a href="contact.html" class="btn btn-gold">Enroll Now →</a>
+      </div>
+    </div>
+  </header>
+
+<section class="blog-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a><span>·</span>Blog</div>
+    <h1 class="page-title">The <em>Vedic</em> Journal</h1>
+    <p class="page-intro">Essays, insights, and reflections on astrology, numerology, Vastu, and the ancient sciences — written by our instructors and senior practitioners.</p>
+  </div>
+</section>
+
+<!-- FEATURED POST -->
+<section class="featured-section">
+  <div class="container">
+    <div class="featured-post">
+      <div class="featured-img">
+        <svg class="featured-img-glyph" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1">
+          <circle cx="60" cy="60" r="50"/>
+          <circle cx="60" cy="60" r="35"/>
+          <circle cx="60" cy="60" r="12" fill="currentColor" opacity="0.3"/>
+          <path d="M60 10v20M60 90v20M10 60h20M90 60h20" stroke-width="1.5"/>
+          <path d="M25 25l14 14M81 81l14 14M95 25l-14 14M39 81l-14 14" opacity="0.7"/>
+          <g fill="currentColor" opacity="0.6">
+            <circle cx="60" cy="25" r="1.5"/><circle cx="95" cy="60" r="1.5"/>
+            <circle cx="60" cy="95" r="1.5"/><circle cx="25" cy="60" r="1.5"/>
+          </g>
+        </svg>
+      </div>
+      <div>
+        <div class="featured-tag">Editor's Pick · Featured Article</div>
+        <h2>What the <em>Saturn Return</em> Really Means — And Why Your Late Twenties Feel Like An Earthquake</h2>
+        <p>Every twenty-nine years, Saturn completes its orbit and returns to the exact position it held at your birth. Ancient Jyotish saw this as the great threshold — the moment the universe separates who you were from who you must become. Here's what the shastras actually teach.</p>
+        <div class="post-meta">
+          <span>By Acharya Vishwanath</span>
+          <span class="dot"></span>
+          <span>Apr 20, 2026</span>
+          <span class="dot"></span>
+          <span>12 Min Read</span>
+        </div>
+        <a href="blog-post.html" class="btn btn-gold">Read Article →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORY FILTER -->
+<section class="filter-section">
+  <div class="container">
+    <div class="cat-filters">
+      <button class="cat-chip active">All Articles</button>
+      <button class="cat-chip">Astrology</button>
+      <button class="cat-chip">Numerology</button>
+      <button class="cat-chip">Vastu</button>
+      <button class="cat-chip">Tarot</button>
+      <button class="cat-chip">Healing</button>
+      <button class="cat-chip">Philosophy</button>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG GRID -->
+<section class="blog-grid-section">
+  <div class="container">
+    <div class="blog-grid">
+
+      <a href="blog-post.html" class="blog-card">
+        <div class="blog-img">
+          <div class="blog-cat-badge">Astrology</div>
+          <svg viewBox="0 0 70 70" fill="none" stroke="currentColor" stroke-width="1.2">
+            <circle cx="35" cy="35" r="28"/>
+            <circle cx="35" cy="35" r="20"/>
+            <circle cx="35" cy="35" r="4" fill="currentColor"/>
+            <line x1="35" y1="7" x2="35" y2="14"/>
+            <line x1="35" y1="56" x2="35" y2="63"/>
+            <line x1="7" y1="35" x2="14" y2="35"/>
+            <line x1="56" y1="35" x2="63" y2="35"/>
+          </svg>
+        </div>
+        <div class="blog-body">
+          <div class="blog-date">Apr 18, 2026 · 8 Min</div>
+          <h3>Understanding the Nine Planets: A Beginner's Guide to Grahas in Vedic Astrology</h3>
+          <p>Before you read any chart, you must meet the Navagrahas — the nine celestial forces that shape destiny, personality, and life events. Here's everything a beginner needs to know.</p>
+          <span class="blog-read">Read More →</span>
+        </div>
+      </a>
+
+      <a href="blog-post.html" class="blog-card">
+        <div class="blog-img">
+          <div class="blog-cat-badge">Numerology</div>
+          <svg viewBox="0 0 70 70" fill="none" stroke="currentColor" stroke-width="1.2">
+            <circle cx="35" cy="35" r="28"/>
+            <text x="35" y="30" text-anchor="middle" font-family="Fraunces, serif" font-size="14" fill="currentColor">3 7</text>
+            <text x="35" y="46" text-anchor="middle" font-family="Fraunces, serif" font-size="14" fill="currentColor">2 9</text>
+          </svg>
+        </div>
+        <div class="blog-body">
+          <div class="blog-date">Apr 15, 2026 · 6 Min</div>
+          <h3>The Hidden Number: How Your Date of Birth Reveals Your Life's Real Purpose</h3>
+          <p>Your Moolank, or Life Path number, is calculated from just your date of birth — but it encodes a blueprint for the path your soul chose before you arrived. Learn how to calculate and interpret it.</p>
+          <span class="blog-read">Read More →</span>
+        </div>
+      </a>
+
+      <a href="blog-post.html" class="blog-card">
+        <div class="blog-img">
+          <div class="blog-cat-badge">Vastu</div>
+          <svg viewBox="0 0 70 70" fill="none" stroke="currentColor" stroke-width="1.2">
+            <rect x="14" y="22" width="42" height="30"/>
+            <path d="M14 22L35 10L56 22"/>
+            <rect x="30" y="38" width="10" height="14"/>
+          </svg>
+        </div>
+        <div class="blog-body">
+          <div class="blog-date">Apr 12, 2026 · 9 Min</div>
+          <h3>Why Your Main Door's Direction Matters More Than Any Other Vastu Element</h3>
+          <p>In classical Vastu Shastra, the entrance is treated as the threshold where all prana (vital energy) enters a home. Here's how orientation shapes the fortune of everyone who lives inside.</p>
+          <span class="blog-read">Read More →</span>
+        </div>
+      </a>
+
+      <a href="blog-post.html" class="blog-card">
+        <div class="blog-img">
+          <div class="blog-cat-badge">Tarot</div>
+          <svg viewBox="0 0 70 70" fill="none" stroke="currentColor" stroke-width="1.2">
+            <rect x="20" y="14" width="22" height="34" rx="2" transform="rotate(-8 31 31)"/>
+            <rect x="30" y="18" width="22" height="34" rx="2" transform="rotate(8 41 35)"/>
+          </svg>
+        </div>
+        <div class="blog-body">
+          <div class="blog-date">Apr 10, 2026 · 7 Min</div>
+          <h3>The Fool's Journey: Why The Tarot Deck Is Really A Story About You</h3>
+          <p>The 22 Major Arcana, read in order, trace a complete arc from innocence to awakening. Every card marks a stage of the soul's development — and every life revisits them in cycles.</p>
+          <span class="blog-read">Read More →</span>
+        </div>
+      </a>
+
+      <a href="blog-post.html" class="blog-card">
+        <div class="blog-img">
+          <div class="blog-cat-badge">Healing</div>
+          <svg viewBox="0 0 70 70" fill="none" stroke="currentColor" stroke-width="1.2">
+            <circle cx="35" cy="12" r="3"/>
+            <circle cx="35" cy="22" r="3"/>
+            <circle cx="35" cy="32" r="3"/>
+            <circle cx="35" cy="42" r="3"/>
+            <circle cx="35" cy="52" r="3"/>
+          </svg>
+        </div>
+        <div class="blog-body">
+          <div class="blog-date">Apr 7, 2026 · 10 Min</div>
+          <h3>Reading The Chakras: How To Tell Which Energy Centers Are Out Of Balance</h3>
+          <p>The seven chakras are more than new-age symbols — they are precise diagnostic maps of the subtle body. Learn to recognize the signs of imbalance and what traditional healing recommends.</p>
+          <span class="blog-read">Read More →</span>
+        </div>
+      </a>
+
+      <a href="blog-post.html" class="blog-card">
+        <div class="blog-img">
+          <div class="blog-cat-badge">Astrology</div>
+          <svg viewBox="0 0 70 70" fill="none" stroke="currentColor" stroke-width="1.2">
+            <circle cx="35" cy="35" r="28"/>
+            <g fill="currentColor">
+              <circle cx="35" cy="9" r="1.5"/><circle cx="55" cy="19" r="1.5"/>
+              <circle cx="61" cy="35" r="1.5"/><circle cx="55" cy="51" r="1.5"/>
+              <circle cx="35" cy="61" r="1.5"/><circle cx="15" cy="51" r="1.5"/>
+              <circle cx="9" cy="35" r="1.5"/><circle cx="15" cy="19" r="1.5"/>
+            </g>
+          </svg>
+        </div>
+        <div class="blog-body">
+          <div class="blog-date">Apr 4, 2026 · 11 Min</div>
+          <h3>The 27 Nakshatras: The Deepest Layer Of Vedic Astrology Most People Overlook</h3>
+          <p>Zodiac signs get the attention, but the real precision in Jyotish comes from the 27 lunar mansions. Each nakshatra carries its own myth, deity, and personality signature.</p>
+          <span class="blog-read">Read More →</span>
+        </div>
+      </a>
+
+      <a href="blog-post.html" class="blog-card">
+        <div class="blog-img">
+          <div class="blog-cat-badge">Philosophy</div>
+          <svg viewBox="0 0 70 70" fill="none" stroke="currentColor" stroke-width="1.2">
+            <circle cx="35" cy="35" r="28"/>
+            <path d="M35 7a28 28 0 000 56" fill="currentColor" opacity="0.2"/>
+            <circle cx="35" cy="21" r="3" fill="currentColor"/>
+            <circle cx="35" cy="49" r="3"/>
+          </svg>
+        </div>
+        <div class="blog-body">
+          <div class="blog-date">Apr 1, 2026 · 8 Min</div>
+          <h3>Karma Is Not What You Think: A Vedic Scholar's Explanation Of What The Word Actually Means</h3>
+          <p>The word "karma" has become a pop-culture catchphrase. But in the original shastras, it describes something far more subtle, compassionate, and liberating than most people imagine.</p>
+          <span class="blog-read">Read More →</span>
+        </div>
+      </a>
+
+      <a href="blog-post.html" class="blog-card">
+        <div class="blog-img">
+          <div class="blog-cat-badge">Numerology</div>
+          <svg viewBox="0 0 70 70" fill="none" stroke="currentColor" stroke-width="1.2">
+            <rect x="14" y="14" width="42" height="42"/>
+            <line x1="28" y1="14" x2="28" y2="56"/>
+            <line x1="42" y1="14" x2="42" y2="56"/>
+            <line x1="14" y1="28" x2="56" y2="28"/>
+            <line x1="14" y1="42" x2="56" y2="42"/>
+          </svg>
+        </div>
+        <div class="blog-body">
+          <div class="blog-date">Mar 28, 2026 · 5 Min</div>
+          <h3>Lo Shu Grid: The Ancient Chinese Numerology Puzzle That Reveals Your Inner Landscape</h3>
+          <p>Place the digits of your birth date on a 3×3 grid, and a pattern emerges. For three thousand years, Chinese scholars have used this to map personality strengths and karmic blind spots.</p>
+          <span class="blog-read">Read More →</span>
+        </div>
+      </a>
+
+      <a href="blog-post.html" class="blog-card">
+        <div class="blog-img">
+          <div class="blog-cat-badge">Vastu</div>
+          <svg viewBox="0 0 70 70" fill="none" stroke="currentColor" stroke-width="1.2">
+            <rect x="10" y="18" width="50" height="34"/>
+            <line x1="26" y1="18" x2="26" y2="52"/>
+            <line x1="44" y1="18" x2="44" y2="52"/>
+            <line x1="10" y1="35" x2="60" y2="35"/>
+          </svg>
+        </div>
+        <div class="blog-body">
+          <div class="blog-date">Mar 25, 2026 · 7 Min</div>
+          <h3>How To Apply Vastu Shastra In A Rented Apartment (Without Breaking The Lease)</h3>
+          <p>You don't need to rebuild walls to bring Vastu harmony home. Here are the simple, practical remedies tenants can apply — using only color, direction, and placement — to align any space.</p>
+          <span class="blog-read">Read More →</span>
+        </div>
+      </a>
+
+    </div>
+
+    <div class="pagination">
+      <button class="pg-btn">‹</button>
+      <button class="pg-btn active">1</button>
+      <button class="pg-btn">2</button>
+      <button class="pg-btn">3</button>
+      <button class="pg-btn">4</button>
+      <button class="pg-btn">›</button>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter-section">
+  <div class="container">
+    <div class="newsletter-box">
+      <div class="eyebrow" style="justify-content: center; margin-bottom: 20px;">Subscribe</div>
+      <h2>Weekly Essays, Straight to Your <em>Inbox</em></h2>
+      <p>Join thousands of readers who receive thoughtful reflections on Vedic sciences every Sunday. Rest assured, we do not send promotional emails — only content worth your time.</p>
+      <div class="newsletter-form">
+        <input type="email" placeholder="your.email@example.com" />
+        <button class="btn btn-gold">Subscribe →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+    <div class="container">
+      <div class="foot-grid">
+        <div class="foot-about">
+          <a href="index.html" class="logo">
+            <div class="logo-mark">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--gold-bright);">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"/>
+              </svg>
+            </div>
+            <div class="logo-text">Academy of<br><span>Vedic Vidya</span></div>
+          </a>
+          <p>India's leading online academy for Vedic &amp; Occult sciences. Powered by SkillEnable EduTech Pvt Ltd. Registered under Ministry of Corporate Affairs, Government of India. Recognized by DPIIT as a Startup India company.</p>
+          <div class="socials">
+            <a href="#" class="soc-btn" aria-label="Instagram">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="16" height="16" rx="4"/><circle cx="10" cy="10" r="4"/><circle cx="14.5" cy="5.5" r="0.8" fill="currentColor"/></svg>
+            </a>
+            <a href="#" class="soc-btn" aria-label="YouTube">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="4" width="18" height="12" rx="3"/><path d="M8 7l5 3-5 3z" fill="currentColor"/></svg>
+            </a>
+            <a href="#" class="soc-btn" aria-label="Facebook">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 10h3l.5-3H12V5.5c0-1 .5-1.5 1.5-1.5H16V1h-3c-2.5 0-4 1.5-4 4v2H6v3h3v8h3v-8z" fill="currentColor"/></svg>
+            </a>
+            <a href="https://wa.me/918100668080" class="soc-btn" aria-label="WhatsApp">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 2a8 8 0 00-7 12l-1 4 4-1a8 8 0 107-15z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="foot-col">
+          <h5>Popular Courses</h5>
+          <ul>
+            <li><a href="course-astrology.html">Vedic Astrology</a></li>
+            <li><a href="course-numerology.html">Vedic Numerology</a></li>
+            <li><a href="course-tarot.html">Tarot Reading</a></li>
+            <li><a href="course-vastu.html">Vastu Shastra</a></li>
+            <li><a href="course-reiki.html">Reiki Healing</a></li>
+            <li><a href="course-kp.html">KP Astrology</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="horoscope.html">Weekly Horoscope</a></li>
+            <li><a href="numerology-calculator.html">Numerology Calculator</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="#">Press Releases</a></li>
+            <li><a href="#">Become an Instructor</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h5>Contact</h5>
+          <ul>
+            <li><a href="tel:+917439041439">+91 74390 41439</a></li>
+            <li><a href="mailto:admin@academyofvedicvidya.com">admin@academyofvedicvidya.com</a></li>
+            <li style="color: #a89d87; font-size: 13.5px; line-height: 1.6;">21 Ballygunge Place,<br>Opposite Experimenter,<br>Ballygunge, Kolkata — 700019<br>West Bengal, India</li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <div>© 2026 Academy of Vedic Vidya · All Rights Reserved</div>
+        <div>Privacy Policy · Terms of Use · Powered by SkillEnable EduTech Pvt Ltd</div>
+      </div>
+    </div>
+  </footer>
+<script>
+  // Simple filter toggle
+  document.querySelectorAll('.cat-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('.cat-chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>

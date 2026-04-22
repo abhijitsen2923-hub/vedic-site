@@ -1,0 +1,1964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Academy of Vedic Vidya — Ancient Wisdom for Modern Life</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-primary: #0a0618;
+    --bg-deep: #050310;
+    --bg-card: #14102a;
+    --bg-card-elevated: #1a1535;
+    --surface-muted: #f7f1e3;
+    --surface-cream: #faf5ea;
+    --ink: #0a0618;
+    --ink-muted: #3a3553;
+    --gold: #d4a24c;
+    --gold-bright: #f0c878;
+    --gold-deep: #a8791f;
+    --accent-rose: #c4847a;
+    --border-gold: rgba(212, 162, 76, 0.25);
+    --border-subtle: rgba(212, 162, 76, 0.12);
+    --star-glow: rgba(240, 200, 120, 0.4);
+    --shadow-deep: 0 30px 80px rgba(0, 0, 0, 0.5);
+    --serif: 'Fraunces', Georgia, serif;
+    --serif-display: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Inter', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg-primary);
+    color: #e8e0d0;
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* ---------- Starfield background ---------- */
+  .starfield {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,0.8), transparent),
+      radial-gradient(1px 1px at 40% 70%, rgba(240,200,120,0.6), transparent),
+      radial-gradient(1px 1px at 50% 20%, rgba(255,255,255,0.7), transparent),
+      radial-gradient(1px 1px at 80% 10%, rgba(240,200,120,0.5), transparent),
+      radial-gradient(1px 1px at 90% 50%, rgba(255,255,255,0.6), transparent),
+      radial-gradient(2px 2px at 15% 85%, rgba(240,200,120,0.4), transparent),
+      radial-gradient(1px 1px at 65% 45%, rgba(255,255,255,0.5), transparent),
+      radial-gradient(1px 1px at 30% 55%, rgba(240,200,120,0.6), transparent);
+    background-size: 600px 600px;
+    opacity: 0.6;
+    animation: drift 120s linear infinite;
+  }
+  @keyframes drift {
+    from { background-position: 0 0; }
+    to { background-position: 600px 600px; }
+  }
+
+  .container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 32px;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* ---------- Header ---------- */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(20px);
+    background: rgba(10, 6, 24, 0.75);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 0;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+    color: inherit;
+  }
+  .logo-mark {
+    width: 46px;
+    height: 46px;
+    border: 1.5px solid var(--gold);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    position: relative;
+    background: radial-gradient(circle, rgba(212,162,76,0.15), transparent);
+  }
+  .logo-mark svg { width: 26px; height: 26px; }
+  .logo-text {
+    font-family: var(--serif-display);
+    font-size: 18px;
+    letter-spacing: 2.5px;
+    font-weight: 500;
+    text-transform: uppercase;
+    line-height: 1.1;
+  }
+  .logo-text span {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    margin-top: 2px;
+  }
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 38px;
+    align-items: center;
+  }
+  nav ul a {
+    color: #e8e0d0;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0.3px;
+    transition: color 0.3s;
+    position: relative;
+  }
+  nav ul a:hover { color: var(--gold-bright); }
+  nav ul a.active { color: var(--gold-bright); }
+  nav ul a.active::after {
+    content: '';
+    position: absolute;
+    bottom: -24px;
+    left: 0; right: 0;
+    height: 1px;
+    background: var(--gold);
+  }
+  .nav-cta {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  .btn {
+    padding: 12px 24px;
+    border-radius: 2px;
+    font-family: var(--sans);
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border: none;
+  }
+  .btn-ghost {
+    background: transparent;
+    color: #e8e0d0;
+    border: 1px solid var(--border-gold);
+  }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold-bright); }
+  .btn-gold {
+    background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+    color: #1a0f00;
+    font-weight: 600;
+    box-shadow: 0 8px 24px rgba(212, 162, 76, 0.25);
+  }
+  .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(212, 162, 76, 0.4); }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    padding: 80px 0 60px;
+    overflow: hidden;
+  }
+  .hero-inner {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+  }
+  .eyebrow::before, .eyebrow::after {
+    content: '';
+    width: 30px;
+    height: 1px;
+    background: var(--gold);
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(44px, 5.5vw, 78px);
+    line-height: 1.02;
+    font-weight: 400;
+    letter-spacing: -1px;
+    color: #faf5ea;
+    margin-bottom: 28px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--gold-bright);
+    position: relative;
+  }
+  .hero h1 em::after {
+    content: '';
+    position: absolute;
+    bottom: 4px;
+    left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .hero p.lead {
+    font-size: 17px;
+    color: #c4bba8;
+    max-width: 520px;
+    margin-bottom: 40px;
+    line-height: 1.7;
+  }
+  .hero-ctas { display: flex; gap: 16px; margin-bottom: 48px; }
+  .trust-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border-subtle);
+  }
+  .avatars { display: flex; }
+  .avatars .avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid var(--bg-primary);
+    margin-left: -10px;
+    background: linear-gradient(135deg, var(--gold), var(--accent-rose));
+    display: grid;
+    place-items: center;
+    font-weight: 600;
+    color: #1a0f00;
+    font-size: 13px;
+  }
+  .avatars .avatar:first-child { margin-left: 0; }
+  .avatars .avatar:nth-child(2) { background: linear-gradient(135deg, #8b6a4f, var(--gold)); }
+  .avatars .avatar:nth-child(3) { background: linear-gradient(135deg, var(--accent-rose), #7a4f9e); }
+  .avatars .avatar:nth-child(4) { background: linear-gradient(135deg, var(--gold-bright), #c4847a); }
+  .trust-text strong {
+    font-family: var(--serif);
+    font-size: 20px;
+    color: var(--gold-bright);
+    font-weight: 500;
+    display: block;
+    line-height: 1;
+  }
+  .trust-text span { font-size: 12px; color: #a89d87; letter-spacing: 0.5px; }
+
+  /* ---------- Hero right (cosmic visual) ---------- */
+  .hero-visual {
+    position: relative;
+    aspect-ratio: 1 / 1.1;
+    display: grid;
+    place-items: center;
+  }
+  .mandala {
+    position: absolute;
+    inset: 10%;
+    border: 1px solid var(--border-gold);
+    border-radius: 50%;
+    animation: rotate 60s linear infinite;
+  }
+  .mandala::before, .mandala::after {
+    content: '';
+    position: absolute;
+    inset: 8%;
+    border: 1px solid var(--border-subtle);
+    border-radius: 50%;
+  }
+  .mandala::after { inset: 20%; border-style: dashed; }
+  @keyframes rotate { to { transform: rotate(360deg); } }
+
+  .mandala-outer {
+    position: absolute;
+    inset: 0;
+    border: 1px dashed var(--border-gold);
+    border-radius: 50%;
+    animation: rotate 180s linear infinite reverse;
+  }
+  .zodiac-ring {
+    position: absolute;
+    inset: 15%;
+    border-radius: 50%;
+  }
+  .zodiac-ring span {
+    position: absolute;
+    top: 50%; left: 50%;
+    font-size: 22px;
+    color: var(--gold-bright);
+    transform-origin: 0 0;
+    font-family: var(--serif);
+  }
+  .sun-core {
+    position: relative;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #f0c878, #d4a24c 40%, transparent 70%);
+    box-shadow:
+      0 0 80px rgba(240, 200, 120, 0.5),
+      0 0 160px rgba(212, 162, 76, 0.3);
+    display: grid;
+    place-items: center;
+    animation: pulse 4s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+  .sun-core::before {
+    content: '';
+    position: absolute;
+    inset: 20%;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff5e0, transparent 60%);
+  }
+  .om-symbol {
+    font-size: 72px;
+    font-family: var(--serif);
+    color: #2a1500;
+    z-index: 2;
+    font-weight: 700;
+  }
+
+  /* Floating cards */
+  .float-card {
+    position: absolute;
+    padding: 14px 18px;
+    background: linear-gradient(145deg, rgba(26, 21, 53, 0.95), rgba(20, 16, 42, 0.95));
+    border: 1px solid var(--border-gold);
+    border-radius: 4px;
+    backdrop-filter: blur(10px);
+    box-shadow: var(--shadow-deep);
+    animation: floatY 6s ease-in-out infinite;
+  }
+  .float-card-1 {
+    top: 8%; right: -2%;
+    width: 150px;
+    animation-delay: 0s;
+  }
+  .float-card-2 {
+    bottom: 18%; left: -4%;
+    width: 160px;
+    animation-delay: -2s;
+  }
+  .float-card-3 {
+    bottom: 4%; right: 8%;
+    width: 140px;
+    animation-delay: -4s;
+  }
+  @keyframes floatY {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+  }
+  .float-card .label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .float-card .value {
+    font-family: var(--serif);
+    font-size: 17px;
+    color: #faf5ea;
+    font-weight: 500;
+  }
+  .float-card .dot {
+    display: inline-block;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--gold-bright);
+    margin-right: 6px;
+    box-shadow: 0 0 8px var(--gold-bright);
+  }
+
+  /* ---------- Press strip ---------- */
+  .press-strip {
+    padding: 50px 0;
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+    margin-top: 40px;
+  }
+  .press-label {
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #a89d87;
+    margin-bottom: 28px;
+  }
+  .press-logos {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 40px;
+  }
+  .press-logos .press-item {
+    font-family: var(--serif);
+    font-weight: 500;
+    color: #c4bba8;
+    font-size: 18px;
+    letter-spacing: 1px;
+    opacity: 0.7;
+    transition: opacity 0.3s;
+  }
+  .press-logos .press-item:hover { opacity: 1; color: var(--gold-bright); }
+
+  /* ---------- Stats ---------- */
+  .stats-section {
+    padding: 100px 0 80px;
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .stat {
+    padding: 44px 32px;
+    text-align: left;
+    border-right: 1px solid var(--border-subtle);
+    position: relative;
+  }
+  .stat:last-child { border-right: none; }
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 56px;
+    font-weight: 300;
+    color: var(--gold-bright);
+    line-height: 1;
+    margin-bottom: 10px;
+    letter-spacing: -1px;
+  }
+  .stat-label {
+    font-size: 12px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #a89d87;
+  }
+
+  /* ---------- Section title system ---------- */
+  .section-header {
+    text-align: center;
+    margin-bottom: 70px;
+  }
+  .section-kicker {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+  }
+  .section-kicker::before, .section-kicker::after {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.5;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(36px, 4vw, 54px);
+    font-weight: 400;
+    color: #faf5ea;
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+    margin-bottom: 18px;
+  }
+  .section-title em { font-style: italic; color: var(--gold-bright); font-weight: 300; }
+  .section-sub {
+    font-size: 16px;
+    color: #c4bba8;
+    max-width: 620px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  /* ---------- Courses ---------- */
+  .courses-section { padding: 80px 0 100px; }
+  .courses-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+  .course-card {
+    background: linear-gradient(165deg, var(--bg-card-elevated), var(--bg-card));
+    border: 1px solid var(--border-subtle);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: all 0.4s;
+    position: relative;
+    cursor: pointer;
+  }
+  .course-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(165deg, transparent, rgba(212, 162, 76, 0.08));
+    opacity: 0;
+    transition: opacity 0.4s;
+    pointer-events: none;
+  }
+  .course-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(212, 162, 76, 0.12);
+  }
+  .course-card:hover::before { opacity: 1; }
+  .course-visual {
+    aspect-ratio: 1.3 / 1;
+    background: radial-gradient(circle at center, rgba(212, 162, 76, 0.2), rgba(10, 6, 24, 0.9));
+    display: grid;
+    place-items: center;
+    position: relative;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .course-glyph {
+    width: 80px; height: 80px;
+    display: grid;
+    place-items: center;
+    color: var(--gold-bright);
+  }
+  .course-glyph svg { width: 100%; height: 100%; }
+  .course-body { padding: 24px; }
+  .course-title {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 500;
+    color: #faf5ea;
+    margin-bottom: 10px;
+    letter-spacing: -0.3px;
+  }
+  .course-desc {
+    font-size: 13.5px;
+    color: #a89d87;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    min-height: 60px;
+  }
+  .course-meta {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 18px;
+    border-top: 1px solid var(--border-subtle);
+    font-size: 12px;
+    color: var(--gold);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  .course-link {
+    color: var(--gold-bright);
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: gap 0.3s;
+  }
+  .course-card:hover .course-link { gap: 14px; }
+
+  .view-all-row {
+    text-align: center;
+    margin-top: 50px;
+  }
+
+  /* ---------- Features (Why Choose) ---------- */
+  .features-section {
+    padding: 100px 0;
+    background:
+      radial-gradient(ellipse at top, rgba(212, 162, 76, 0.05), transparent 60%),
+      linear-gradient(180deg, transparent, rgba(5, 3, 16, 0.5), transparent);
+  }
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--border-subtle);
+    border: 1px solid var(--border-subtle);
+  }
+  .feature {
+    background: var(--bg-primary);
+    padding: 44px 36px;
+    transition: background 0.4s;
+  }
+  .feature:hover { background: var(--bg-card); }
+  .feature-num {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 14px;
+    color: var(--gold);
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+  }
+  .feature-icon {
+    width: 48px; height: 48px;
+    margin-bottom: 24px;
+    color: var(--gold-bright);
+  }
+  .feature h3 {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 500;
+    color: #faf5ea;
+    margin-bottom: 12px;
+    letter-spacing: -0.2px;
+  }
+  .feature p {
+    font-size: 14px;
+    color: #a89d87;
+    line-height: 1.7;
+  }
+
+  /* ---------- Journey section ---------- */
+  .journey-section {
+    padding: 100px 0;
+  }
+  .journey-wrap {
+    background: linear-gradient(145deg, #0f0b22, #0a0618);
+    border: 1px solid var(--border-gold);
+    border-radius: 4px;
+    padding: 64px;
+    position: relative;
+    overflow: hidden;
+  }
+  .journey-wrap::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212, 162, 76, 0.1), transparent 70%);
+  }
+  .journey-inner {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 60px;
+    position: relative;
+  }
+  .journey-steps { display: flex; flex-direction: column; gap: 32px; }
+  .jstep { display: flex; gap: 24px; align-items: flex-start; }
+  .jstep-num {
+    width: 52px; height: 52px;
+    border: 1px solid var(--border-gold);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-family: var(--serif);
+    font-size: 20px;
+    color: var(--gold-bright);
+    font-weight: 400;
+    flex-shrink: 0;
+    background: rgba(212, 162, 76, 0.05);
+  }
+  .jstep-body h4 {
+    font-family: var(--serif);
+    font-size: 22px;
+    color: #faf5ea;
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+  .jstep-body p {
+    font-size: 14px;
+    color: #a89d87;
+    line-height: 1.6;
+  }
+
+  .journey-visual {
+    background: rgba(5, 3, 16, 0.6);
+    border: 1px solid var(--border-subtle);
+    border-radius: 4px;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+  }
+  .journey-visual h4 {
+    font-family: var(--serif);
+    font-size: 20px;
+    color: #faf5ea;
+    margin-bottom: 4px;
+    font-weight: 500;
+  }
+  .journey-visual .sub { font-size: 12px; color: #a89d87; margin-bottom: 24px; }
+  .chart-area {
+    flex: 1;
+    position: relative;
+    min-height: 240px;
+  }
+  .chart-svg { width: 100%; height: 100%; }
+  .earnings-badge {
+    margin-top: 20px;
+    padding: 18px 20px;
+    background: linear-gradient(135deg, rgba(212, 162, 76, 0.15), rgba(212, 162, 76, 0.05));
+    border: 1px solid var(--border-gold);
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .earnings-badge .ebtext .eblabel {
+    font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 4px;
+  }
+  .earnings-badge .ebtext .ebval {
+    font-family: var(--serif);
+    font-size: 22px;
+    color: #faf5ea;
+    font-weight: 500;
+  }
+  .earnings-badge .ebtext .ebval em { color: var(--gold-bright); font-style: italic; }
+
+  /* ---------- Testimonials ---------- */
+  .testimonials-section {
+    padding: 100px 0;
+    background:
+      radial-gradient(ellipse at bottom, rgba(212, 162, 76, 0.04), transparent 60%);
+  }
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .testi-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    padding: 36px 32px;
+    border-radius: 4px;
+    position: relative;
+  }
+  .testi-quote {
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--gold);
+    font-size: 56px;
+    line-height: 0.7;
+    position: absolute;
+    top: 20px; right: 28px;
+    opacity: 0.5;
+  }
+  .testi-text {
+    font-family: var(--serif);
+    font-size: 16px;
+    color: #d8cfbd;
+    line-height: 1.65;
+    font-style: italic;
+    font-weight: 400;
+    margin-bottom: 28px;
+  }
+  .testi-meta {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-subtle);
+  }
+  .testi-avatar {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--accent-rose));
+    display: grid; place-items: center;
+    font-family: var(--serif);
+    font-weight: 500;
+    color: #1a0f00;
+    font-size: 18px;
+  }
+  .testi-meta .name { font-weight: 500; color: #faf5ea; font-size: 15px; }
+  .testi-meta .role { font-size: 12px; color: var(--gold); letter-spacing: 1px; }
+  .stars { display: flex; gap: 3px; margin-bottom: 14px; color: var(--gold-bright); font-size: 14px; }
+
+  /* ---------- Certificate section ---------- */
+  .cert-section {
+    padding: 100px 0;
+  }
+  .cert-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .cert-left .kicker {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 18px;
+  }
+  .cert-left h2 {
+    font-family: var(--serif);
+    font-size: clamp(32px, 3.5vw, 46px);
+    font-weight: 400;
+    color: #faf5ea;
+    line-height: 1.1;
+    margin-bottom: 24px;
+    letter-spacing: -0.5px;
+  }
+  .cert-left h2 em { font-style: italic; color: var(--gold-bright); }
+  .cert-left p.lead {
+    font-size: 16px;
+    color: #c4bba8;
+    margin-bottom: 32px;
+    line-height: 1.7;
+  }
+  .checks { list-style: none; margin-bottom: 40px; }
+  .checks li {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border-subtle);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 14.5px;
+    color: #d8cfbd;
+  }
+  .check-icon {
+    width: 20px; height: 20px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--gold-bright);
+    font-size: 11px;
+    flex-shrink: 0;
+  }
+
+  .cert-visual {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background: linear-gradient(145deg, #faf5ea, #f0e8d3);
+    border-radius: 4px;
+    padding: 40px;
+    color: var(--ink);
+    box-shadow: var(--shadow-deep);
+    transform: rotate(-2deg);
+    border: 8px solid #0a0618;
+    outline: 1px solid var(--gold);
+    outline-offset: -16px;
+  }
+  .cert-visual .cert-head {
+    text-align: center;
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 16px;
+    margin-bottom: 24px;
+  }
+  .cert-visual .cert-head .t1 {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold-deep);
+    margin-bottom: 8px;
+  }
+  .cert-visual .cert-head .t2 {
+    font-family: var(--serif);
+    font-size: 22px;
+    color: var(--ink);
+    font-weight: 500;
+    letter-spacing: 1px;
+  }
+  .cert-visual .cert-body {
+    text-align: center;
+  }
+  .cert-visual .cert-body .c1 {
+    font-size: 11px;
+    color: var(--ink-muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .cert-visual .cert-body .cname {
+    font-family: var(--serif-display);
+    font-style: italic;
+    font-size: 32px;
+    color: var(--gold-deep);
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+  .cert-visual .cert-body p {
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    line-height: 1.6;
+    max-width: 320px;
+    margin: 0 auto 16px;
+  }
+  .cert-seal {
+    position: absolute;
+    bottom: 30px; right: 30px;
+    width: 60px; height: 60px;
+    border: 2px solid var(--gold-deep);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(circle, rgba(212, 162, 76, 0.2), transparent);
+  }
+  .cert-seal svg { width: 32px; height: 32px; color: var(--gold-deep); }
+
+  /* ---------- Global Reach ---------- */
+  .global-section {
+    padding: 100px 0;
+    text-align: center;
+  }
+  .country-list {
+    font-family: var(--serif);
+    font-size: clamp(28px, 3vw, 42px);
+    font-weight: 300;
+    color: #c4bba8;
+    line-height: 1.6;
+    max-width: 1000px;
+    margin: 40px auto 0;
+    letter-spacing: -0.3px;
+  }
+  .country-list strong {
+    color: var(--gold-bright);
+    font-weight: 500;
+    font-style: italic;
+    position: relative;
+  }
+
+  /* ---------- CTA ---------- */
+  .cta-section { padding: 100px 0; }
+  .cta-wrap {
+    background:
+      radial-gradient(ellipse at top left, rgba(212, 162, 76, 0.15), transparent 60%),
+      linear-gradient(145deg, #1a1535, #0a0618);
+    border: 1px solid var(--border-gold);
+    padding: 72px 60px;
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-wrap::before {
+    content: '';
+    position: absolute;
+    bottom: -80px; right: -80px;
+    width: 300px; height: 300px;
+    border: 1px solid var(--border-gold);
+    border-radius: 50%;
+  }
+  .cta-wrap::after {
+    content: '';
+    position: absolute;
+    bottom: -120px; right: -120px;
+    width: 380px; height: 380px;
+    border: 1px dashed var(--border-gold);
+    border-radius: 50%;
+  }
+  .cta-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    position: relative;
+    z-index: 2;
+  }
+  .cta-left h2 {
+    font-family: var(--serif);
+    font-size: clamp(34px, 4vw, 48px);
+    color: #faf5ea;
+    font-weight: 400;
+    line-height: 1.08;
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
+  }
+  .cta-left h2 em { font-style: italic; color: var(--gold-bright); }
+  .cta-left p {
+    font-size: 15.5px;
+    color: #c4bba8;
+    margin-bottom: 32px;
+    line-height: 1.7;
+  }
+  .cta-contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .cta-contact {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid var(--border-subtle);
+    border-radius: 2px;
+    color: #d8cfbd;
+    text-decoration: none;
+    transition: all 0.3s;
+    font-size: 14px;
+  }
+  .cta-contact:hover { border-color: var(--gold); background: rgba(212, 162, 76, 0.05); }
+  .cta-contact svg { width: 18px; height: 18px; color: var(--gold-bright); flex-shrink: 0; }
+
+  .cta-form {
+    background: rgba(5, 3, 16, 0.8);
+    border: 1px solid var(--border-gold);
+    padding: 36px;
+    border-radius: 4px;
+  }
+  .cta-form h3 {
+    font-family: var(--serif);
+    font-size: 22px;
+    color: #faf5ea;
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+  .cta-form .sub {
+    font-size: 13px; color: #a89d87; margin-bottom: 24px;
+  }
+  .form-group {
+    margin-bottom: 16px;
+  }
+  .form-group label {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .form-group input, .form-group select {
+    width: 100%;
+    padding: 14px 16px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border-subtle);
+    color: #e8e0d0;
+    font-family: var(--sans);
+    font-size: 14px;
+    border-radius: 2px;
+    transition: border 0.3s;
+  }
+  .form-group input:focus, .form-group select:focus {
+    outline: none;
+    border-color: var(--gold);
+  }
+  .form-group select { cursor: pointer; }
+  .btn-submit {
+    width: 100%;
+    padding: 16px;
+    justify-content: center;
+    margin-top: 8px;
+  }
+
+  /* ---------- Footer ---------- */
+  footer {
+    background: var(--bg-deep);
+    border-top: 1px solid var(--border-subtle);
+    padding: 72px 0 32px;
+  }
+  .foot-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 50px;
+    margin-bottom: 50px;
+  }
+  .foot-about p {
+    font-size: 13.5px;
+    color: #a89d87;
+    line-height: 1.7;
+    margin-top: 20px;
+    margin-bottom: 24px;
+  }
+  .foot-col h5 {
+    font-family: var(--serif);
+    font-size: 16px;
+    color: #faf5ea;
+    margin-bottom: 20px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+  }
+  .foot-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .foot-col ul a {
+    color: #a89d87;
+    text-decoration: none;
+    font-size: 13.5px;
+    transition: color 0.3s;
+  }
+  .foot-col ul a:hover { color: var(--gold-bright); }
+  .socials { display: flex; gap: 10px; }
+  .soc-btn {
+    width: 36px; height: 36px;
+    border: 1px solid var(--border-gold);
+    border-radius: 50%;
+    display: grid; place-items: center;
+    color: var(--gold);
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+  .soc-btn:hover { background: var(--gold); color: #1a0f00; }
+  .foot-bottom {
+    padding-top: 28px;
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: #7a7060;
+    letter-spacing: 0.5px;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 1024px) {
+    nav ul { display: none; }
+    .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+    .hero-visual { max-width: 480px; margin: 0 auto; width: 100%; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .stat:nth-child(2) { border-right: none; }
+    .stat:nth-child(1), .stat:nth-child(2) { border-bottom: 1px solid var(--border-subtle); }
+    .courses-grid { grid-template-columns: repeat(2, 1fr); }
+    .features-grid { grid-template-columns: repeat(2, 1fr); }
+    .testi-grid { grid-template-columns: 1fr; }
+    .journey-inner, .cert-inner, .cta-inner { grid-template-columns: 1fr; gap: 40px; }
+    .foot-grid { grid-template-columns: 1fr 1fr; }
+    .cta-wrap { padding: 48px 32px; }
+    .journey-wrap { padding: 40px 28px; }
+  }
+  @media (max-width: 640px) {
+    .container { padding: 0 20px; }
+    .courses-grid { grid-template-columns: 1fr; }
+    .features-grid { grid-template-columns: 1fr; }
+    .foot-grid { grid-template-columns: 1fr; gap: 32px; }
+    .foot-bottom { flex-direction: column; gap: 12px; text-align: center; }
+    .hero-ctas { flex-direction: column; }
+    .btn { width: 100%; justify-content: center; }
+    .press-logos { gap: 24px; }
+    .press-logos .press-item { font-size: 14px; }
+    .cert-visual { transform: none; padding: 28px; }
+  }
+</style>
+</head>
+<body data-active="home">
+
+<div class="starfield"></div>
+
+<!-- HEADER -->
+  <header>
+    <div class="container nav">
+      <a href="index.html" class="logo">
+        <div class="logo-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--gold-bright);">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"/>
+          </svg>
+        </div>
+        <div class="logo-text">Academy of<br><span>Vedic Vidya</span></div>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="horoscope.html">Tools</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-cta">
+        <a href="tel:+917439041439" class="btn btn-ghost">Call Now</a>
+        <a href="contact.html" class="btn btn-gold">Enroll Now →</a>
+      </div>
+    </div>
+  </header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-content">
+      <div class="eyebrow">India's No. 1 Vedic Academy</div>
+      <h1>Ancient Wisdom,<br><em>Modern Mastery</em></h1>
+      <p class="lead">Master Vedic Astrology, Numerology, Tarot, Vastu & more with India's leading online academy. Globally recognized certification — taught live by industry experts with 10+ years of experience.</p>
+      <div class="hero-ctas">
+        <a href="#courses" class="btn btn-gold">Explore Courses →</a>
+        <a href="tel:+917439041439" class="btn btn-ghost">Talk to an Expert</a>
+      </div>
+      <div class="trust-row">
+        <div class="avatars">
+          <div class="avatar">PG</div>
+          <div class="avatar">DP</div>
+          <div class="avatar">GM</div>
+          <div class="avatar">DB</div>
+        </div>
+        <div class="trust-text">
+          <strong>1 Lakh+ Learners</strong>
+          <span>Trusted in 50+ countries worldwide</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="mandala-outer"></div>
+      <div class="mandala"></div>
+      <div class="zodiac-ring" id="zodiacRing"></div>
+      <div class="sun-core">
+        <div class="om-symbol">ॐ</div>
+      </div>
+      <div class="float-card float-card-1">
+        <div class="label"><span class="dot"></span>Astrology</div>
+        <div class="value">Live Classes</div>
+      </div>
+      <div class="float-card float-card-2">
+        <div class="label">Govt. Recognized</div>
+        <div class="value">Certified Program</div>
+      </div>
+      <div class="float-card float-card-3">
+        <div class="label">10+ Yrs Experts</div>
+        <div class="value">1:1 Mentorship</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Press -->
+  <div class="container">
+    <div class="press-strip">
+      <div class="press-label">◆ Featured On ◆</div>
+      <div class="press-logos">
+        <div class="press-item">India Today</div>
+        <div class="press-item">TV9</div>
+        <div class="press-item">News Nation</div>
+        <div class="press-item">India News</div>
+        <div class="press-item">APN News</div>
+        <div class="press-item">Dainik Bhaskar</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATS ============ -->
+<section class="stats-section">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat">
+        <div class="stat-num">1,00,000+</div>
+        <div class="stat-label">Learners Globally</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">50+</div>
+        <div class="stat-label">Countries Reached</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">18+</div>
+        <div class="stat-label">Expert Courses</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Live Online Training</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COURSES ============ -->
+<section class="courses-section" id="courses">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-kicker">Our Curriculum</div>
+      <h2 class="section-title">Courses to <em>Awaken</em> Your Path</h2>
+      <p class="section-sub">Expertly crafted programs in Vedic & Occult sciences. From beginner foundations to professional certification — learn the wisdom that has guided humanity for millennia.</p>
+    </div>
+
+    <div class="courses-grid">
+      <!-- Astrology -->
+      <div class="course-card">
+        <div class="course-visual">
+          <div class="course-glyph">
+            <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.2">
+              <circle cx="40" cy="40" r="30"/>
+              <circle cx="40" cy="40" r="20"/>
+              <circle cx="40" cy="40" r="8" fill="currentColor" opacity="0.3"/>
+              <line x1="40" y1="10" x2="40" y2="20"/>
+              <line x1="40" y1="60" x2="40" y2="70"/>
+              <line x1="10" y1="40" x2="20" y2="40"/>
+              <line x1="60" y1="40" x2="70" y2="40"/>
+              <line x1="19" y1="19" x2="26" y2="26"/>
+              <line x1="54" y1="54" x2="61" y2="61"/>
+              <line x1="61" y1="19" x2="54" y2="26"/>
+              <line x1="26" y1="54" x2="19" y2="61"/>
+            </svg>
+          </div>
+        </div>
+        <div class="course-body">
+          <h3 class="course-title">Vedic Astrology</h3>
+          <p class="course-desc">Master birth chart reading, planetary influences, predictions & remedies using ancient Vedic principles.</p>
+          <div class="course-meta">
+            <span>All Levels</span>
+            <span>Certified</span>
+          </div>
+          <a href="course-astrology.html" class="course-link">Explore Course →</a>
+        </div>
+      </div>
+
+      <!-- Numerology -->
+      <div class="course-card">
+        <div class="course-visual">
+          <div class="course-glyph">
+            <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.2">
+              <circle cx="40" cy="40" r="30"/>
+              <text x="40" y="34" text-anchor="middle" font-family="Fraunces, serif" font-size="16" fill="currentColor">3 7</text>
+              <text x="40" y="54" text-anchor="middle" font-family="Fraunces, serif" font-size="16" fill="currentColor">2 9</text>
+              <circle cx="40" cy="40" r="38" stroke-dasharray="3 3"/>
+            </svg>
+          </div>
+        </div>
+        <div class="course-body">
+          <h3 class="course-title">Vedic Numerology</h3>
+          <p class="course-desc">Decode the mystical science of numbers — reveal personality, destiny, career and life patterns.</p>
+          <div class="course-meta">
+            <span>All Levels</span>
+            <span>Certified</span>
+          </div>
+          <a href="course-numerology.html" class="course-link">Explore Course →</a>
+        </div>
+      </div>
+
+      <!-- Tarot -->
+      <div class="course-card">
+        <div class="course-visual">
+          <div class="course-glyph">
+            <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.2">
+              <rect x="20" y="14" width="26" height="40" rx="2" transform="rotate(-8 33 34)"/>
+              <rect x="34" y="18" width="26" height="40" rx="2" transform="rotate(8 47 38)"/>
+              <path d="M40 30l4 8h-8l4-8z" transform="rotate(8 40 34)"/>
+              <circle cx="44" cy="44" r="2" transform="rotate(8 44 44)"/>
+            </svg>
+          </div>
+        </div>
+        <div class="course-body">
+          <h3 class="course-title">Tarot Reading</h3>
+          <p class="course-desc">Master intuitive readings, card meanings & interpretations for personal growth and professional practice.</p>
+          <div class="course-meta">
+            <span>All Levels</span>
+            <span>Certified</span>
+          </div>
+          <a href="course-tarot.html" class="course-link">Explore Course →</a>
+        </div>
+      </div>
+
+      <!-- Vastu -->
+      <div class="course-card">
+        <div class="course-visual">
+          <div class="course-glyph">
+            <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.2">
+              <rect x="16" y="24" width="48" height="36"/>
+              <path d="M16 24L40 10L64 24"/>
+              <rect x="34" y="42" width="12" height="18"/>
+              <line x1="16" y1="60" x2="64" y2="60"/>
+              <circle cx="40" cy="36" r="3" fill="currentColor" opacity="0.4"/>
+            </svg>
+          </div>
+        </div>
+        <div class="course-body">
+          <h3 class="course-title">Vastu Shastra</h3>
+          <p class="course-desc">Ancient Indian architectural science — harmonize living & work spaces for well-being and prosperity.</p>
+          <div class="course-meta">
+            <span>All Levels</span>
+            <span>Certified</span>
+          </div>
+          <a href="course-vastu.html" class="course-link">Explore Course →</a>
+        </div>
+      </div>
+
+      <!-- Reiki -->
+      <div class="course-card">
+        <div class="course-visual">
+          <div class="course-glyph">
+            <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.2">
+              <circle cx="40" cy="40" r="12"/>
+              <path d="M40 20v6M40 54v6M20 40h6M54 40h6"/>
+              <path d="M40 14q-12 6 -12 20t12 20M40 14q12 6 12 20t-12 20" opacity="0.5"/>
+              <circle cx="40" cy="40" r="3" fill="currentColor"/>
+            </svg>
+          </div>
+        </div>
+        <div class="course-body">
+          <h3 class="course-title">Reiki Healing</h3>
+          <p class="course-desc">Channel universal life force energy for relaxation, balance, and holistic well-being.</p>
+          <div class="course-meta">
+            <span>All Levels</span>
+            <span>Certified</span>
+          </div>
+          <a href="course-reiki.html" class="course-link">Explore Course →</a>
+        </div>
+      </div>
+
+      <!-- KP Astrology -->
+      <div class="course-card">
+        <div class="course-visual">
+          <div class="course-glyph">
+            <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.2">
+              <rect x="16" y="16" width="48" height="48"/>
+              <line x1="16" y1="16" x2="64" y2="64"/>
+              <line x1="64" y1="16" x2="16" y2="64"/>
+              <line x1="40" y1="16" x2="40" y2="64"/>
+              <line x1="16" y1="40" x2="64" y2="40"/>
+              <circle cx="40" cy="40" r="4" fill="currentColor" opacity="0.4"/>
+            </svg>
+          </div>
+        </div>
+        <div class="course-body">
+          <h3 class="course-title">KP Astrology</h3>
+          <p class="course-desc">Krishnamurti Paddhati — the precise sub-lord theory system for accurate predictive astrology.</p>
+          <div class="course-meta">
+            <span>Advanced</span>
+            <span>Certified</span>
+          </div>
+          <a href="course-kp.html" class="course-link">Explore Course →</a>
+        </div>
+      </div>
+
+      <!-- Akashic Records -->
+      <div class="course-card">
+        <div class="course-visual">
+          <div class="course-glyph">
+            <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.2">
+              <rect x="22" y="18" width="36" height="44" rx="2"/>
+              <line x1="28" y1="28" x2="52" y2="28"/>
+              <line x1="28" y1="36" x2="52" y2="36"/>
+              <line x1="28" y1="44" x2="44" y2="44"/>
+              <circle cx="40" cy="10" r="3" fill="currentColor" opacity="0.5"/>
+              <path d="M40 13v5" stroke-dasharray="1 2"/>
+            </svg>
+          </div>
+        </div>
+        <div class="course-body">
+          <h3 class="course-title">Akashic Records</h3>
+          <p class="course-desc">Access the cosmic library of the soul — guide clients through past lives, karma, and purpose.</p>
+          <div class="course-meta">
+            <span>Intermediate</span>
+            <span>Certified</span>
+          </div>
+          <a href="courses.html" class="course-link">Explore Course →</a>
+        </div>
+      </div>
+
+      <!-- Palmistry -->
+      <div class="course-card">
+        <div class="course-visual">
+          <div class="course-glyph">
+            <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.2">
+              <path d="M30 62V38c0-2 2-4 4-4s4 2 4 4v-8c0-2 2-4 4-4s4 2 4 4v4c0-2 2-4 4-4s4 2 4 4v18c0 6-4 14-12 14h-8c-4 0-8-3-8-8z"/>
+              <path d="M34 48q4 2 8 0M36 54q4 2 8 0" opacity="0.5"/>
+            </svg>
+          </div>
+        </div>
+        <div class="course-body">
+          <h3 class="course-title">Palmistry</h3>
+          <p class="course-desc">Read the lines of destiny — analyze character, future, and life events through the study of hands.</p>
+          <div class="course-meta">
+            <span>All Levels</span>
+            <span>Certified</span>
+          </div>
+          <a href="courses.html" class="course-link">Explore Course →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="view-all-row">
+      <a href="courses.html" class="btn btn-ghost">View All 18 Courses →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY CHOOSE / FEATURES ============ -->
+<section class="features-section" id="why">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-kicker">Why Choose Us</div>
+      <h2 class="section-title">The <em>Academy</em> Advantage</h2>
+      <p class="section-sub">Everything you need to transform ancient wisdom into a modern, credible, and rewarding practice.</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature">
+        <div class="feature-num">01 / 09</div>
+        <svg class="feature-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2">
+          <rect x="6" y="10" width="36" height="26" rx="2"/>
+          <path d="M6 18h36"/>
+          <circle cx="24" cy="27" r="4"/>
+          <path d="M16 40h16"/>
+        </svg>
+        <h3>100% Live Online Classes</h3>
+        <p>Real-time interactive sessions from anywhere in the world. Ask questions, participate in discussions, and learn alongside a global community.</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-num">02 / 09</div>
+        <svg class="feature-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2">
+          <circle cx="24" cy="24" r="16"/>
+          <path d="M24 16v8l6 6"/>
+          <circle cx="24" cy="24" r="2" fill="currentColor"/>
+        </svg>
+        <h3>1-on-1 Mentorship</h3>
+        <p>Personalized guidance from expert mentors with decades of practice. Resolve doubts, accelerate mastery, and build confidence quickly.</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-num">03 / 09</div>
+        <svg class="feature-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M12 38V14l12-6 12 6v24"/>
+          <circle cx="24" cy="22" r="4"/>
+          <path d="M18 38v-6h12v6"/>
+        </svg>
+        <h3>Globally Recognized Certificate</h3>
+        <p>Graduate with a professional credential valued by clients worldwide. Showcase your expertise with pride and credibility.</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-num">04 / 09</div>
+        <svg class="feature-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2">
+          <circle cx="24" cy="24" r="18"/>
+          <path d="M6 24h36M24 6c6 6 6 30 0 36M24 6c-6 6-6 30 0 36"/>
+        </svg>
+        <h3>Taught in 50+ Countries</h3>
+        <p>From Russia to Brazil, USA to UAE — join a global learning community spanning continents, languages, and cultures.</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-num">05 / 09</div>
+        <svg class="feature-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2">
+          <circle cx="24" cy="18" r="8"/>
+          <path d="M10 40c2-8 8-12 14-12s12 4 14 12"/>
+          <circle cx="36" cy="14" r="3" fill="currentColor"/>
+        </svg>
+        <h3>Placement Support</h3>
+        <p>Dedicated career guidance to help you build a successful practice — from setting up consultancy to finding your first clients.</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-num">06 / 09</div>
+        <svg class="feature-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2">
+          <rect x="8" y="12" width="32" height="24" rx="2"/>
+          <path d="M14 20h20M14 26h14"/>
+          <circle cx="34" cy="26" r="3"/>
+        </svg>
+        <h3>Backup Class Videos</h3>
+        <p>Never miss a lesson. Access recorded sessions anytime to review concepts, reinforce learning, and revisit your favorite teachings.</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-num">07 / 09</div>
+        <svg class="feature-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M24 6l4 12h12l-10 8 4 14-10-8-10 8 4-14-10-8h12z"/>
+        </svg>
+        <h3>Govt. of India Recognized</h3>
+        <p>Parent company SkillEnable Edutech is DPIIT-recognized under Startup India — registered with the Ministry of Corporate Affairs.</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-num">08 / 09</div>
+        <svg class="feature-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2">
+          <rect x="8" y="14" width="32" height="24" rx="2"/>
+          <path d="M16 14v-4h16v4"/>
+          <path d="M16 26l6 6 12-12"/>
+        </svg>
+        <h3>Case-Study Learning</h3>
+        <p>Practical, real-world case studies built into every module — graduate ready to practice, not just theorize.</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-num">09 / 09</div>
+        <svg class="feature-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2">
+          <circle cx="24" cy="24" r="16"/>
+          <path d="M16 24l6 6 12-14"/>
+        </svg>
+        <h3>No Prior Experience Needed</h3>
+        <p>Designed for absolute beginners and advanced learners alike. Step-by-step curriculum takes you from zero to confident practitioner.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ JOURNEY ============ -->
+<section class="journey-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-kicker">Your Path</div>
+      <h2 class="section-title">Four Steps to <em>Practice</em></h2>
+      <p class="section-sub">A time-honored journey from first curiosity to becoming a trusted, certified practitioner.</p>
+    </div>
+
+    <div class="journey-wrap">
+      <div class="journey-inner">
+        <div class="journey-steps">
+          <div class="jstep">
+            <div class="jstep-num">I</div>
+            <div class="jstep-body">
+              <h4>Learn the Foundations</h4>
+              <p>Master core concepts through structured live classes with industry-leading mentors.</p>
+            </div>
+          </div>
+          <div class="jstep">
+            <div class="jstep-num">II</div>
+            <div class="jstep-body">
+              <h4>Practice with Guidance</h4>
+              <p>Apply knowledge through case studies, 1-on-1 mentorship, and real-world exercises.</p>
+            </div>
+          </div>
+          <div class="jstep">
+            <div class="jstep-num">III</div>
+            <div class="jstep-body">
+              <h4>Get Certified</h4>
+              <p>Earn globally recognized certification — a credential that builds client trust worldwide.</p>
+            </div>
+          </div>
+          <div class="jstep">
+            <div class="jstep-num">IV</div>
+            <div class="jstep-body">
+              <h4>Build Your Practice</h4>
+              <p>Launch your consultancy with placement support, marketing guidance, and ongoing community.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="journey-visual">
+          <h4>Practitioner Income Potential</h4>
+          <div class="sub">Average student earnings over 12 months</div>
+          <div class="chart-area">
+            <svg class="chart-svg" viewBox="0 0 400 240" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#f0c878" stop-opacity="0.4"/>
+                  <stop offset="100%" stop-color="#f0c878" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <!-- grid lines -->
+              <line x1="0" y1="60" x2="400" y2="60" stroke="rgba(212,162,76,0.08)"/>
+              <line x1="0" y1="120" x2="400" y2="120" stroke="rgba(212,162,76,0.08)"/>
+              <line x1="0" y1="180" x2="400" y2="180" stroke="rgba(212,162,76,0.08)"/>
+              <!-- area fill -->
+              <path d="M0 210 L 60 195 L 130 160 L 200 115 L 280 70 L 400 25 L 400 240 L 0 240 Z" fill="url(#chartGrad)"/>
+              <!-- line -->
+              <path d="M0 210 L 60 195 L 130 160 L 200 115 L 280 70 L 400 25" stroke="#f0c878" stroke-width="2" fill="none"/>
+              <!-- dots -->
+              <circle cx="0" cy="210" r="4" fill="#f0c878"/>
+              <circle cx="60" cy="195" r="4" fill="#f0c878"/>
+              <circle cx="130" cy="160" r="4" fill="#f0c878"/>
+              <circle cx="200" cy="115" r="4" fill="#f0c878"/>
+              <circle cx="280" cy="70" r="4" fill="#f0c878"/>
+              <circle cx="400" cy="25" r="5" fill="#f0c878" stroke="#0a0618" stroke-width="2"/>
+              <!-- labels -->
+              <text x="0" y="235" font-family="Inter" font-size="10" fill="#a89d87">M1</text>
+              <text x="60" y="235" font-family="Inter" font-size="10" fill="#a89d87">M3</text>
+              <text x="130" y="235" font-family="Inter" font-size="10" fill="#a89d87">M6</text>
+              <text x="200" y="235" font-family="Inter" font-size="10" fill="#a89d87">M9</text>
+              <text x="380" y="235" font-family="Inter" font-size="10" fill="#a89d87">M12</text>
+            </svg>
+          </div>
+          <div class="earnings-badge">
+            <div class="ebtext">
+              <div class="eblabel">Avg. Monthly Earnings</div>
+              <div class="ebval"><em>₹50K – ₹1L+</em></div>
+            </div>
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="var(--gold-bright)" stroke-width="1.2">
+              <circle cx="20" cy="20" r="16"/>
+              <path d="M20 12v16M14 18h12M14 24h12"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="testimonials-section" id="testimonials">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-kicker">Student Stories</div>
+      <h2 class="section-title">Lives <em>Transformed</em></h2>
+      <p class="section-sub">Real experiences from learners who found purpose, skill, and livelihood through our programs.</p>
+    </div>
+
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-quote">"</div>
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">The Vedic Astrology course helped me understand astrology at a much deeper level. Instructors break down complex concepts into easy lessons, and now I confidently read birth charts and make predictions.</p>
+        <div class="testi-meta">
+          <div class="testi-avatar">PG</div>
+          <div>
+            <div class="name">Praveen Garg</div>
+            <div class="role">Astrology Graduate</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-quote">"</div>
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">The Vedic Numerology course exceeded all my expectations! Lessons were insightful and practical. I've seen positive shifts by aligning with my numbers. Highly recommend this for spiritual and personal transformation.</p>
+        <div class="testi-meta">
+          <div class="testi-avatar">DP</div>
+          <div>
+            <div class="name">Dr. Priti</div>
+            <div class="role">Certified Numerologist</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-quote">"</div>
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">The Tarot Card Reading course has been incredible. I've gained deep understanding of the cards and now confidently do readings for others. I even started my own consultancy after getting certified — truly life-changing!</p>
+        <div class="testi-meta">
+          <div class="testi-avatar">GM</div>
+          <div>
+            <div class="name">Gautam Mishra</div>
+            <div class="role">Tarot Practitioner</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CERTIFICATE ============ -->
+<section class="cert-section">
+  <div class="container">
+    <div class="cert-inner">
+      <div class="cert-left">
+        <div class="kicker">◆ Globally Recognized ◆</div>
+        <h2>Become a <em>Certified Practitioner</em> Today</h2>
+        <p class="lead">Earn a professional certificate that opens doors worldwide. Taught by industry veterans with 10+ years of real-world experience in Vedic sciences.</p>
+        <ul class="checks">
+          <li><span class="check-icon">✓</span>100% Live Online Training</li>
+          <li><span class="check-icon">✓</span>Taught by 10+ Year Industry Experts</li>
+          <li><span class="check-icon">✓</span>Q&amp;A Sessions &amp; Doubt-Clearing Classes</li>
+          <li><span class="check-icon">✓</span>Practical, Case-Study Based Learning</li>
+          <li><span class="check-icon">✓</span>No Prior Experience Required</li>
+          <li><span class="check-icon">✓</span>Globally Recognized Certificate</li>
+        </ul>
+        <a href="#enroll" class="btn btn-gold">Register Now →</a>
+      </div>
+
+      <div class="cert-visual">
+        <div class="cert-head">
+          <div class="t1">◆ Academy of Vedic Vidya ◆</div>
+          <div class="t2">Certificate of Completion</div>
+        </div>
+        <div class="cert-body">
+          <div class="c1">This Is To Certify That</div>
+          <div class="cname">Your Name Here</div>
+          <p>has successfully completed the Professional Vedic Astrology Program with distinction and demonstrated mastery of its principles and practice.</p>
+          <div class="c1" style="margin-top: 20px;">Class of 2026 · DPIIT Recognized</div>
+        </div>
+        <div class="cert-seal">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="16" cy="16" r="10"/>
+            <circle cx="16" cy="16" r="6"/>
+            <path d="M10 16l4 4 8-8" stroke="var(--gold-deep)"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GLOBAL REACH ============ -->
+<section class="global-section">
+  <div class="container">
+    <div class="section-kicker">Worldwide</div>
+    <h2 class="section-title">Trusted in <em>50+ Countries</em></h2>
+    <p class="country-list">
+      <strong>India</strong> · <strong>USA</strong> · <strong>UK</strong> · <strong>Canada</strong> · <strong>Australia</strong> · <strong>UAE</strong> · <strong>Singapore</strong> · <strong>Malaysia</strong> · <strong>Russia</strong> · <strong>Brazil</strong> · <strong>Mexico</strong> · <strong>South Africa</strong> · <strong>France</strong> · <strong>Nepal</strong> · <strong>Indonesia</strong>
+    </p>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="cta-section" id="enroll">
+  <div class="container">
+    <div class="cta-wrap">
+      <div class="cta-inner">
+        <div class="cta-left">
+          <div class="section-kicker" style="justify-content: flex-start; margin-bottom: 16px;">Begin The Journey</div>
+          <h2>Start Your <em>Spiritual Career</em> Today</h2>
+          <p>Join thousands of learners worldwide who have transformed ancient Vedic wisdom into a fulfilling profession. Our expert counsellors are ready to guide you.</p>
+          <div class="cta-contacts">
+            <a href="tel:+917439041439" class="cta-contact">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M4 4h4l2 5-2 2a10 10 0 005 5l2-2 5 2v4a2 2 0 01-2 2A16 16 0 012 6a2 2 0 012-2z"/>
+              </svg>
+              +91 74390 41439 · Call Us
+            </a>
+            <a href="https://wa.me/918100668080" class="cta-contact">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M10 2a8 8 0 00-7 12l-1 4 4-1a8 8 0 107-15z"/>
+                <path d="M7 9c1 3 3 5 6 6l1-1-2-2-1 1a6 6 0 01-2-2l1-1-2-2-1 1z" fill="currentColor" opacity="0.3"/>
+              </svg>
+              WhatsApp +91 81006 68080
+            </a>
+            <a href="mailto:admin@academyofvedicvidya.com" class="cta-contact">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="2" y="4" width="16" height="12" rx="1"/>
+                <path d="M2 6l8 6 8-6"/>
+              </svg>
+              admin@academyofvedicvidya.com
+            </a>
+          </div>
+        </div>
+
+        <div class="cta-form">
+          <h3>Request a Free Consultation</h3>
+          <div class="sub">Our team will help you choose the right course path.</div>
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" placeholder="Your full name" />
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" placeholder="+91 XXXXX XXXXX" />
+          </div>
+          <div class="form-group">
+            <label>Interested Course</label>
+            <select>
+              <option>Select a course...</option>
+              <option>Vedic Astrology</option>
+              <option>Vedic Numerology</option>
+              <option>Tarot Card Reading</option>
+              <option>Vastu Shastra</option>
+              <option>Reiki Healing</option>
+              <option>KP Astrology</option>
+              <option>Lal Kitab</option>
+              <option>Palmistry</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <button class="btn btn-gold btn-submit">Send Message →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="foot-grid">
+        <div class="foot-about">
+          <a href="index.html" class="logo">
+            <div class="logo-mark">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--gold-bright);">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"/>
+              </svg>
+            </div>
+            <div class="logo-text">Academy of<br><span>Vedic Vidya</span></div>
+          </a>
+          <p>India's leading online academy for Vedic &amp; Occult sciences. Powered by SkillEnable EduTech Pvt Ltd. Registered under Ministry of Corporate Affairs, Government of India. Recognized by DPIIT as a Startup India company.</p>
+          <div class="socials">
+            <a href="#" class="soc-btn" aria-label="Instagram">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="16" height="16" rx="4"/><circle cx="10" cy="10" r="4"/><circle cx="14.5" cy="5.5" r="0.8" fill="currentColor"/></svg>
+            </a>
+            <a href="#" class="soc-btn" aria-label="YouTube">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="4" width="18" height="12" rx="3"/><path d="M8 7l5 3-5 3z" fill="currentColor"/></svg>
+            </a>
+            <a href="#" class="soc-btn" aria-label="Facebook">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 10h3l.5-3H12V5.5c0-1 .5-1.5 1.5-1.5H16V1h-3c-2.5 0-4 1.5-4 4v2H6v3h3v8h3v-8z" fill="currentColor"/></svg>
+            </a>
+            <a href="https://wa.me/918100668080" class="soc-btn" aria-label="WhatsApp">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 2a8 8 0 00-7 12l-1 4 4-1a8 8 0 107-15z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="foot-col">
+          <h5>Popular Courses</h5>
+          <ul>
+            <li><a href="course-astrology.html">Vedic Astrology</a></li>
+            <li><a href="course-numerology.html">Vedic Numerology</a></li>
+            <li><a href="course-tarot.html">Tarot Reading</a></li>
+            <li><a href="course-vastu.html">Vastu Shastra</a></li>
+            <li><a href="course-reiki.html">Reiki Healing</a></li>
+            <li><a href="course-kp.html">KP Astrology</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="horoscope.html">Weekly Horoscope</a></li>
+            <li><a href="numerology-calculator.html">Numerology Calculator</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="#">Press Releases</a></li>
+            <li><a href="#">Become an Instructor</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h5>Contact</h5>
+          <ul>
+            <li><a href="tel:+917439041439">+91 74390 41439</a></li>
+            <li><a href="mailto:admin@academyofvedicvidya.com">admin@academyofvedicvidya.com</a></li>
+            <li style="color: #a89d87; font-size: 13.5px; line-height: 1.6;">21 Ballygunge Place,<br>Opposite Experimenter,<br>Ballygunge, Kolkata — 700019<br>West Bengal, India</li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <div>© 2026 Academy of Vedic Vidya · All Rights Reserved</div>
+        <div>Privacy Policy · Terms of Use · Powered by SkillEnable EduTech Pvt Ltd</div>
+      </div>
+    </div>
+  </footer>
+
+<script>
+  // Populate zodiac ring
+  const symbols = ['♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓'];
+  const ring = document.getElementById('zodiacRing');
+  if (ring) {
+    const r = 160; // approx radius in px for pos calc (computed from ring size - visual only)
+    symbols.forEach((s, i) => {
+      const angle = (i / symbols.length) * 2 * Math.PI - Math.PI / 2;
+      const el = document.createElement('span');
+      el.textContent = s;
+      el.style.transform = `translate(${Math.cos(angle) * 46}%, ${Math.sin(angle) * 46}%) translate(-50%, -50%)`;
+      ring.appendChild(el);
+    });
+  }
+
+  // Smooth fade-in observer
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.course-card, .feature, .testi-card, .stat, .jstep').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(30px)';
+    el.style.transition = 'opacity 0.8s ease-out, transform 0.8s ease-out';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
